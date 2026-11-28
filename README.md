@@ -4,6 +4,7 @@
 
 | 版本 | 已交付内容 |
 | --- | --- |
+| `v0.3.0` | [第 3 讲](docs/03-text-chunking/README.md)，比较切分边界、块大小和重叠，保留原文出处。 |
 | `v0.2.0` | [入门导读](docs/00-introduction/README.md)和[第 2 讲](docs/02-document-loading/README.md)，支持 PDF、Markdown 与 HTML 同库检索。 |
 | `v0.1.0` | [第 1 讲](https://github.com/LiuGuoJiang/rag-demo/blob/v0.1.0/docs/01-pdf-rag/README.md)，三页 PDF 入库、向量问答和页码引用。 |
 
@@ -14,7 +15,7 @@
 需要 Docker 和 Compose、`curl`、`bash` 及 SHA-256 校验工具 `shasum`。Docker 提供 JDK 21、Maven、PostgreSQL 与 Ollama。第一次准备模型需下载约 1.76 GB，并占用额外空间用于本地缓存和模型卷。
 
 ```bash
-git clone --branch v0.2.0 https://github.com/LiuGuoJiang/rag-demo.git
+git clone --branch v0.3.0 https://github.com/LiuGuoJiang/rag-demo.git
 cd rag-demo
 docker compose up -d db ollama
 bash scripts/setup-models.sh
@@ -29,7 +30,8 @@ docker compose up -d --build app
 
 - `mvn verify` 验证编译和 PDF 文本提取。GitHub CI 另接入临时 pgvector 数据库，执行 HTTP、重复导入及查询测试，模型输入输出由测试替身提供。
 - 完整环境启动后，用 Python 3 运行 `python3 scripts/verify-library.py` 验证三种格式的真实模型问答与出处。调整端口时传入 `--base-url`。输出示例见[第 2 讲的实跑记录](docs/02-document-loading/evidence/live-smoke.json)。
-- 打开 PDF 引用是否定位到指定页，在浏览器中核验。入门导读和第 2 讲包含实际操作截图。
+- `python3 scripts/verify-chunking.py` 核对切分实验的七组方案、证据覆盖和 PDF 页码映射。[第 3 讲实跑记录](docs/03-text-chunking/evidence/README.md)
+- 打开 PDF 引用是否定位到指定页，在浏览器中核验。各讲提供实操截图。
 
 ## 目录
 

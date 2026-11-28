@@ -9,7 +9,7 @@
 | [入门导读](00-introduction/README.md) | RAG 原理、方案选型、四步入门和长上下文 | 启动本地实验，核对一次回答与 PDF 出处 |
 | [第 1 讲　PDF 问答和页码引用](https://github.com/LiuGuoJiang/rag-demo/blob/v0.1.0/docs/01-pdf-rag/README.md) | 从固定手册的数据准备走完整条问答链路 | 导入三页手册、查看命中结果、点击引用回到原页 |
 | [第 2 讲　加载多份文档](02-document-loading/README.md) | PDF、Markdown 和 HTML 的解析，记录文档标识、标题和位置 | 查看不同格式的提取结果，验证三份文档的位置编号可以各自引用 |
-| 第 3 讲　切分并保留上下文（规划） | 比较按页、按段落和按标题切分，理解块大小与重叠 | 对照原文检查被切开的条款与引用位置 |
+| [第 3 讲　文本切分与出处保留](03-text-chunking/README.md) | 比较按页、按段落、按标题和固定窗口，理解块大小与重叠 | 对照实验查找跨页条款，并点击出处核对两页 |
 
 第 1 讲是入门环节的最小实操，对应 Datawhale 的[快速构建示例](https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter1/03_get_start_rag.md)。源码版本为 [`v0.1.0`](https://github.com/LiuGuoJiang/rag-demo/tree/v0.1.0)。
 

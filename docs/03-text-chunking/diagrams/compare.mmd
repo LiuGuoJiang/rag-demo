@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Lab as 切分实验
+  participant PDF as 同一份报销制度 PDF
+  participant Model as Ollama 嵌入模型
+  Reader->>Lab: 请求切分报告
+  Lab->>PDF: 逐页提取带编号的段落
+  PDF-->>Lab: 正文、页码、标题和段落编号
+  Lab->>Lab: 建立字符区间与原文的对应关系
+  Lab->>Lab: 按结构或滑动窗口生成候选块
+  Lab->>Model: 对所有候选块和同一组问题计算向量
+  Model-->>Lab: 返回嵌入向量
+  Lab->>Lab: 各方案独立排序，检查前两块的证据
+  Lab-->>Reader: 显示块大小、重叠量、命中结果和出处

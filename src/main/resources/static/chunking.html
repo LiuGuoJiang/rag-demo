@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文本切分实验 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <script type="module" src="/chunking.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a><a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.3.0/docs/03-text-chunking/README.md">第 3 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>文本切分与出处</h1>
+      <p><a href="/samples/chunking-policy.pdf" target="_blank" rel="noopener">打开报销制度 PDF</a></p>
+      <p id="lab-status" role="status">正在用本地模型计算嵌入。首次打开可能需要等待。</p>
+      <noscript>启用 JavaScript 可查看和切换实验结果。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="overview">
+        <h2 id="overview">同一份资料的切分结果</h2>
+        <p class="note" id="model"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="切分对照表">
+          <table>
+            <thead>
+              <tr><th scope="col">切法</th><th scope="col">块数</th><th scope="col">最长块</th><th scope="col">重复字符</th><th scope="col">首块证据齐全</th><th scope="col">前两块证据齐全</th></tr>
+            </thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="detail-heading">
+        <h2 id="detail-heading">查看问题与出处</h2>
+        <div class="lab-controls">
+          <div><label for="plan">切分方案</label><select id="plan"></select></div>
+          <div><label for="question">问题</label><select id="question"></select></div>
+        </div>
+        <p class="note" id="coverage" role="status"></p>
+        <div id="chunks" class="chunk-grid"></div>
+        <details>
+          <summary>查看此方案的所有块</summary>
+          <div id="all-chunks"></div>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
