@@ -1,0 +1,19 @@
+#experiment { grid-template-columns: minmax(0, 1fr); }
+.embedding-table th, .embedding-table td { padding: 7px 10px; }
+.embedding-table td { font-variant-numeric: tabular-nums; }
+.embedding-table th[scope="row"] { white-space: normal; font-weight: 500; }
+.embedding-table button {
+  display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left;
+  color: var(--ink); background: transparent; border-color: transparent; padding: 2px 3px;
+}
+.embedding-table button[aria-pressed="true"] { border-color: #adcaee; }
+.embedding-table button .kind { flex: 0 0 5.4em; color: var(--muted); font-size: .78rem; }
+.embedding-table td[data-first="true"] { font-weight: 750; color: var(--blue); }
+.embedding-detail { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 9px; margin-top: 8px; }
+.vector-preview, .vector-calc { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.scroll-hint { display: none; }
+@media (max-width: 720px) {
+  .embedding-table th[scope="row"] { min-width: 15rem; }
+  .embedding-detail { grid-template-columns: minmax(0, 1fr); }
+  .scroll-hint { display: inline; }
+}

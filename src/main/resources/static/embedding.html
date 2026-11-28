@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>向量检索实验 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/embedding.css">
+  <script type="module" src="/embedding.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.4.0/docs/04-text-embeddings/README.md">第 4 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>从文本到向量</h1>
+      <p id="lab-status" role="status">正在计算文本向量，首次运行需要等待。</p>
+      <noscript>启用 JavaScript 可查看实验结果。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="compare">
+        <h2 id="compare">同一份报销制度，六种问法</h2>
+        <p class="note" id="model"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="余弦相似度对照表">
+          <table class="embedding-table">
+            <thead id="columns"></thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p class="note">每行加粗的是最高分。选择题目可查看余弦计算和原文。<span class="scroll-hint">窄屏可横向滚动表格。</span></p>
+      </section>
+      <section class="lab-panel" aria-labelledby="selected">
+        <h2 id="selected">查看首条结果</h2>
+        <p id="verdict" class="note" role="status"></p>
+        <div class="embedding-detail">
+          <div class="chunk">
+            <strong id="dimension"></strong>
+            <p id="preview" class="vector-preview"></p>
+            <p id="calculation" class="vector-calc"></p>
+          </div>
+          <div class="chunk">
+            <strong id="source-heading"></strong>
+            <p id="source-text" class="chunk-text"></p>
+            <div id="source-links" class="chunk-origins"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

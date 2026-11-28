@@ -11,11 +11,19 @@ record ChunkPlan(String id, String label, Integer size, int overlap, List<Chunk>
     return List.of(
         grouped("page", "按页", corpus, points, Paragraph::page),
         grouped("paragraph", "按段落", corpus, points, Paragraph::id),
-        grouped("heading", "按标题", corpus, points, Paragraph::heading),
+        heading(corpus, points),
         fixed(corpus, points, 64, 0),
         fixed(corpus, points, 112, 0),
         fixed(corpus, points, 176, 0),
         fixed(corpus, points, 112, 24));
+  }
+
+  static ChunkPlan heading(ChunkCorpus corpus) {
+    return heading(corpus, corpus.text().codePoints().toArray());
+  }
+
+  private static ChunkPlan heading(ChunkCorpus corpus, int[] points) {
+    return grouped("heading", "按标题", corpus, points, Paragraph::heading);
   }
 
   private static ChunkPlan grouped(String id, String label, ChunkCorpus corpus, int[] points,

@@ -1,0 +1,13 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Lab as 向量检索实验
+  participant PDF as 报销制度 PDF
+  participant Ollama as Ollama 嵌入模型
+  Reader->>Lab: 打开实验页面
+  Lab->>PDF: 沿用按标题分块
+  PDF-->>Lab: 四个文本块及对应页码
+  Lab->>Ollama: 四块正文与六个带指令的问题
+  Ollama-->>Lab: 十个同维度向量
+  Lab->>Lab: 逐题计算四个余弦值并降序排列
+  Lab-->>Reader: 分数、首条结果和 PDF 出处
+  Reader->>PDF: 点击出处查看对应页

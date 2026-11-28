@@ -79,7 +79,7 @@ class ChunkingLab {
   private static QuestionResult rank(List<Chunk> chunks, Example example, Map<String, float[]> vectors) {
     float[] query = vectors.get(example.query());
     List<Hit> hits = chunks.stream()
-        .map(chunk -> new Hit(chunk.number(), cosine(query, vectors.get(chunk.text()))))
+        .map(chunk -> new Hit(chunk.number(), VectorMath.cosine(query, vectors.get(chunk.text())).similarity()))
         .sorted(Comparator.comparingDouble(Hit::similarity).reversed().thenComparingInt(Hit::chunk))
         .limit(2)
         .toList();
@@ -92,25 +92,6 @@ class ChunkingLab {
   private static List<String> missing(List<String> evidence, List<Chunk> chunks) {
     return evidence.stream().filter(phrase -> chunks.stream().noneMatch(chunk -> chunk.text().contains(phrase)))
         .toList();
-  }
-
-  private static double cosine(float[] left, float[] right) {
-    if (left.length != right.length) {
-      throw new IllegalStateException("Embedding dimensions differ");
-    }
-    double product = 0;
-    double leftSquared = 0;
-    double rightSquared = 0;
-    for (int i = 0; i < left.length; i++) {
-      product += (double) left[i] * right[i];
-      leftSquared += (double) left[i] * left[i];
-      rightSquared += (double) right[i] * right[i];
-    }
-    double score = product / Math.sqrt(leftSquared * rightSquared);
-    if (!Double.isFinite(score)) {
-      throw new IllegalStateException("Embedding cosine similarity is not finite");
-    }
-    return score;
   }
 
   private record Example(String question, List<String> evidence) {

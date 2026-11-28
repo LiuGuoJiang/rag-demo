@@ -1,0 +1,463 @@
+{
+  "sourceSha256": "603593bea1df3b77243477ef9d35e4caf247a48078a4a1d6a6cb2ad3467c87ae",
+  "model": "qwen3-embedding:0.6b",
+  "dimensions": 1024,
+  "source": "/samples/chunking-policy.pdf",
+  "queryPrefix": "Instruct: Given a question about an expense policy, retrieve the passage that answers it\nQuery: ",
+  "chunks": [
+    {
+      "number": 1,
+      "start": 0,
+      "end": 168,
+      "text": "退回通知会列出需要修改的字段和缺失材料。打开「我的报销」，在列表里找到状态为「已退回」的那张单据。\n修改费用归属或补传附件后，请重新核对本次报销的金额。补正只处理退回原因里列出的问题。\n这次补正沿用原报销单编号，原审批记录和退回原因仍可在单据详情中查询。\n核对完成后，在原单底部点击「重新提交」。提交后可以在单据详情里查看新的审批进度。",
+      "origins": [
+        {
+          "paragraph": "P01",
+          "page": 1,
+          "heading": "退回补正",
+          "start": 0,
+          "end": 49,
+          "url": "/samples/chunking-policy.pdf#page=1"
+        },
+        {
+          "paragraph": "P02",
+          "page": 1,
+          "heading": "退回补正",
+          "start": 50,
+          "end": 92,
+          "url": "/samples/chunking-policy.pdf#page=1"
+        },
+        {
+          "paragraph": "P03",
+          "page": 1,
+          "heading": "退回补正",
+          "start": 93,
+          "end": 127,
+          "url": "/samples/chunking-policy.pdf#page=1"
+        },
+        {
+          "paragraph": "P04",
+          "page": 2,
+          "heading": "退回补正",
+          "start": 128,
+          "end": 168,
+          "url": "/samples/chunking-policy.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "start": 169,
+      "end": 306,
+      "text": "电子发票按「报销单编号-发票序号」命名。每张发票上传一次，同一笔开支的文件可以一起核对。\n月底缺纸质票据时，请在次月第三个工作日前补交。把原件交到财务服务台二号窗口，交接时出示报销单编号。\n纸质票据补交后，财务会在报销单中登记接收时间。寄送材料时可在包裹上标注部门和经办人。",
+      "origins": [
+        {
+          "paragraph": "P05",
+          "page": 2,
+          "heading": "票据补交",
+          "start": 169,
+          "end": 213,
+          "url": "/samples/chunking-policy.pdf#page=2"
+        },
+        {
+          "paragraph": "P06",
+          "page": 2,
+          "heading": "票据补交",
+          "start": 214,
+          "end": 263,
+          "url": "/samples/chunking-policy.pdf#page=2"
+        },
+        {
+          "paragraph": "P07",
+          "page": 2,
+          "heading": "票据补交",
+          "start": 264,
+          "end": 306,
+          "url": "/samples/chunking-policy.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "start": 307,
+      "end": 435,
+      "text": "差旅结束后办理预支款核销。核销如有余额，将未使用的款项转回公司财务账户，附言注明原预支单编号。\n转账结束后，把银行回单上传到核销记录。详细的转账时间可从银行回单上查询。\n核销完成后，可在财务工作台查看核销状态。材料有疑问时，财务会通过同一条记录联系申请人。",
+      "origins": [
+        {
+          "paragraph": "P08",
+          "page": 2,
+          "heading": "差旅预支款核销",
+          "start": 307,
+          "end": 354,
+          "url": "/samples/chunking-policy.pdf#page=2"
+        },
+        {
+          "paragraph": "P09",
+          "page": 3,
+          "heading": "差旅预支款核销",
+          "start": 355,
+          "end": 391,
+          "url": "/samples/chunking-policy.pdf#page=3"
+        },
+        {
+          "paragraph": "P10",
+          "page": 3,
+          "heading": "差旅预支款核销",
+          "start": 392,
+          "end": 435,
+          "url": "/samples/chunking-policy.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "start": 436,
+      "end": 514,
+      "text": "审批状态和付款进度分别显示在单据详情里。「审批通过」表示审批流程已经结束。\n付款完成后可以在单据详情中查看付款日期和付款金额。查询时请使用对应的报销单编号。",
+      "origins": [
+        {
+          "paragraph": "P11",
+          "page": 3,
+          "heading": "查看付款进度",
+          "start": 436,
+          "end": 473,
+          "url": "/samples/chunking-policy.pdf#page=3"
+        },
+        {
+          "paragraph": "P12",
+          "page": 3,
+          "heading": "查看付款进度",
+          "start": 474,
+          "end": 514,
+          "url": "/samples/chunking-policy.pdf#page=3"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "example": {
+        "id": "return-exact",
+        "kind": "原词",
+        "question": "退回的报销单补正后，怎样重新提交？",
+        "expectedChunk": 1
+      },
+      "vectorFirstSix": [
+        -0.0593705,
+        -0.027687067,
+        -0.001031382,
+        -0.08381632,
+        0.035778947,
+        -0.023826558
+      ],
+      "matches": [
+        {
+          "chunk": 1,
+          "comparison": {
+            "dot": 0.8378854334120508,
+            "queryNorm": 0.999999953237779,
+            "documentNorm": 0.9999997285005537,
+            "similarity": 0.8378857000789401
+          }
+        },
+        {
+          "chunk": 2,
+          "comparison": {
+            "dot": 0.5734854890444369,
+            "queryNorm": 0.999999953237779,
+            "documentNorm": 1.000000365048154,
+            "similarity": 0.5734853065121408
+          }
+        },
+        {
+          "chunk": 3,
+          "comparison": {
+            "dot": 0.45934723506166913,
+            "queryNorm": 0.999999953237779,
+            "documentNorm": 1.0000004673695069,
+            "similarity": 0.45934704185696656
+          }
+        },
+        {
+          "chunk": 4,
+          "comparison": {
+            "dot": 0.45175518068904624,
+            "queryNorm": 0.999999953237779,
+            "documentNorm": 1.0000000929382171,
+            "similarity": 0.4517551598288037
+          }
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "return-paraphrase",
+        "kind": "同义改写",
+        "question": "财务把申请打回来了，我改好以后怎么再送审？",
+        "expectedChunk": 1
+      },
+      "vectorFirstSix": [
+        -0.030854948,
+        -0.025238909,
+        -0.0031034343,
+        -0.12687524,
+        0.022940718,
+        -0.036364093
+      ],
+      "matches": [
+        {
+          "chunk": 1,
+          "comparison": {
+            "dot": 0.6573216101952513,
+            "queryNorm": 0.9999998810998456,
+            "documentNorm": 0.9999997285005537,
+            "similarity": 0.6573218668134244
+          }
+        },
+        {
+          "chunk": 2,
+          "comparison": {
+            "dot": 0.4840724799697706,
+            "queryNorm": 0.9999998810998456,
+            "documentNorm": 1.000000365048154,
+            "similarity": 0.4840723608163483
+          }
+        },
+        {
+          "chunk": 4,
+          "comparison": {
+            "dot": 0.4597199473346208,
+            "queryNorm": 0.9999998810998456,
+            "documentNorm": 1.0000000929382171,
+            "similarity": 0.45971995926984666
+          }
+        },
+        {
+          "chunk": 3,
+          "comparison": {
+            "dot": 0.45678120806760575,
+            "queryNorm": 0.9999998810998456,
+            "documentNorm": 1.0000004673695069,
+            "similarity": 0.4567810488934348
+          }
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "receipt-exact",
+        "kind": "原词",
+        "question": "月底缺纸质票据，最迟何时补交，交到哪个窗口？",
+        "expectedChunk": 2
+      },
+      "vectorFirstSix": [
+        -0.020675194,
+        0.009653087,
+        -0.005067395,
+        -0.104931645,
+        0.02329676,
+        -0.022043534
+      ],
+      "matches": [
+        {
+          "chunk": 2,
+          "comparison": {
+            "dot": 0.7142843725977454,
+            "queryNorm": 0.9999999626513413,
+            "documentNorm": 1.000000365048154,
+            "similarity": 0.7142841385272035
+          }
+        },
+        {
+          "chunk": 1,
+          "comparison": {
+            "dot": 0.43767984741664856,
+            "queryNorm": 0.9999999626513413,
+            "documentNorm": 0.9999997285005537,
+            "similarity": 0.43767998259327734
+          }
+        },
+        {
+          "chunk": 3,
+          "comparison": {
+            "dot": 0.4324307828324122,
+            "queryNorm": 0.9999999626513413,
+            "documentNorm": 1.0000004673695069,
+            "similarity": 0.4324305968782477
+          }
+        },
+        {
+          "chunk": 4,
+          "comparison": {
+            "dot": 0.41318306643482783,
+            "queryNorm": 0.9999999626513413,
+            "documentNorm": 1.0000000929382171,
+            "similarity": 0.4131830434661663
+          }
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "receipt-paraphrase",
+        "kind": "同义改写",
+        "question": "这个月结束时手里还没有纸质凭单，下个月哪天前要送，送到哪儿？",
+        "expectedChunk": 2
+      },
+      "vectorFirstSix": [
+        -0.058433894,
+        0.030747382,
+        -0.0048998725,
+        -0.12781191,
+        0.015366003,
+        -0.070988104
+      ],
+      "matches": [
+        {
+          "chunk": 2,
+          "comparison": {
+            "dot": 0.5775323490065399,
+            "queryNorm": 0.9999997749495951,
+            "documentNorm": 1.000000365048154,
+            "similarity": 0.5775322681533699
+          }
+        },
+        {
+          "chunk": 3,
+          "comparison": {
+            "dot": 0.44860879115118996,
+            "queryNorm": 0.9999997749495951,
+            "documentNorm": 1.0000004673695069,
+            "similarity": 0.448608682444784
+          }
+        },
+        {
+          "chunk": 4,
+          "comparison": {
+            "dot": 0.38304759741418076,
+            "queryNorm": 0.9999997749495951,
+            "documentNorm": 1.0000000929382171,
+            "similarity": 0.38304764801945157
+          }
+        },
+        {
+          "chunk": 1,
+          "comparison": {
+            "dot": 0.3338799377084628,
+            "queryNorm": 0.9999997749495951,
+            "documentNorm": 0.9999997285005537,
+            "similarity": 0.3338801034965581
+          }
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "unrelated",
+        "kind": "无关问题",
+        "question": "阳台上的薄荷几天浇一次水？",
+        "expectedChunk": null
+      },
+      "vectorFirstSix": [
+        0.007452426,
+        0.015642423,
+        -0.001549328,
+        0.052308343,
+        0.021509882,
+        0.012487819
+      ],
+      "matches": [
+        {
+          "chunk": 4,
+          "comparison": {
+            "dot": 0.18356624830271612,
+            "queryNorm": 0.9999998195088894,
+            "documentNorm": 1.0000000929382171,
+            "similarity": 0.1835662643744768
+          }
+        },
+        {
+          "chunk": 2,
+          "comparison": {
+            "dot": 0.14677223312096593,
+            "queryNorm": 0.9999998195088894,
+            "documentNorm": 1.000000365048154,
+            "similarity": 0.1467722060331312
+          }
+        },
+        {
+          "chunk": 3,
+          "comparison": {
+            "dot": 0.12063259073271865,
+            "queryNorm": 0.9999998195088894,
+            "documentNorm": 1.0000004673695069,
+            "similarity": 0.12063255612585458
+          }
+        },
+        {
+          "chunk": 1,
+          "comparison": {
+            "dot": 0.11667411011793594,
+            "queryNorm": 0.9999998195088894,
+            "documentNorm": 0.9999997285005537,
+            "similarity": 0.11667416285355006
+          }
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "unsupported",
+        "kind": "资料无答案",
+        "question": "报销单获批后，款项一般几个工作日到账？",
+        "expectedChunk": null
+      },
+      "vectorFirstSix": [
+        -0.091474794,
+        -0.034623336,
+        -0.0041353703,
+        -0.08081045,
+        0.06549505,
+        -0.025417747
+      ],
+      "matches": [
+        {
+          "chunk": 4,
+          "comparison": {
+            "dot": 0.5952078779350075,
+            "queryNorm": 1.0000000043418193,
+            "documentNorm": 1.0000000929382171,
+            "similarity": 0.5952078200331689
+          }
+        },
+        {
+          "chunk": 3,
+          "comparison": {
+            "dot": 0.5221795874664772,
+            "queryNorm": 1.0000000043418193,
+            "documentNorm": 1.0000004673695069,
+            "similarity": 0.5221793411485665
+          }
+        },
+        {
+          "chunk": 2,
+          "comparison": {
+            "dot": 0.46638740906324905,
+            "queryNorm": 1.0000000043418193,
+            "documentNorm": 1.000000365048154,
+            "similarity": 0.4663872367844793
+          }
+        },
+        {
+          "chunk": 1,
+          "comparison": {
+            "dot": 0.43868337764412885,
+            "queryNorm": 1.0000000043418193,
+            "documentNorm": 0.9999997285005537,
+            "similarity": 0.43868349484177077
+          }
+        }
+      ]
+    }
+  ]
+}
