@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>混合检索实验 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/hybrid-search.css">
+  <script type="module" src="/hybrid-search.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.6.0/docs/06-hybrid-retrieval/README.md">第 6 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>关键词与向量一起检索</h1>
+      <p id="lab-status" role="status">正在嵌入报销片段和固定问题，首次访问需要等待。</p>
+      <noscript>启用 JavaScript 可在页面上切换问题。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="overview">
+        <h2 id="overview">按问法比较召回与排序</h2>
+        <p id="setup" class="note"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="按问法对照结果">
+          <table class="hybrid-table">
+            <thead><tr><th scope="col">问法</th><th scope="col">关键词 BM25</th><th scope="col">向量余弦</th><th scope="col">RRF</th></tr></thead>
+            <tbody id="metrics"></tbody>
+          </table>
+        </div>
+        <p class="note">每格依次为 Recall@3 和 MRR@3，按同类题目取平均。</p>
+      </section>
+      <section class="lab-panel" aria-labelledby="detail">
+        <h2 id="detail">同一道题的三份结果</h2>
+        <label for="query">问题</label>
+        <select id="query"></select>
+        <p id="expected" class="note" role="status"></p>
+        <div id="rankings" class="ranking-grid"></div>
+        <details>
+          <summary>查看关键词检索的查询词元</summary>
+          <p id="tokens" class="note token-list"></p>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

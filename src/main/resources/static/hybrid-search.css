@@ -1,0 +1,14 @@
+#experiment { grid-template-columns: minmax(0, 1fr); }
+.hybrid-table th, .hybrid-table td { padding: 6px 8px; font-variant-numeric: tabular-nums; }
+.hybrid-table th[scope="row"] { font-weight: 550; }
+#query { background: var(--paper); }
+.ranking-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 9px; }
+.ranking-grid h3 { margin: 0 0 4px; font-size: .88rem; }
+.ranking-grid ol { margin: 0; padding-left: 21px; font-size: .81rem; }
+.ranking-grid li { margin-bottom: 3px; }
+.ranking-grid li p { color: var(--muted); font-variant-numeric: tabular-nums; }
+.relevant { color: var(--blue); font-weight: 650; white-space: nowrap; }
+.token-list { overflow-wrap: anywhere; }
+@media (max-width: 660px) {
+  .ranking-grid { grid-template-columns: minmax(0, 1fr); }
+}

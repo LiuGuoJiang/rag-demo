@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Lab as 混合检索实验
+  participant Corpus as PDF、Markdown、HTML
+  participant Ollama as Ollama
+  Reader->>Lab: 打开实验
+  Lab->>Corpus: 读取分块、编号和出处
+  Corpus-->>Lab: 同一批 13 个报销片段
+  Lab->>Ollama: 嵌入片段和 9 道固定题
+  Ollama-->>Lab: 1024 维向量
+  loop 各题独立计算
+    Lab->>Lab: 关键词 BM25 排序，取前三
+    Lab->>Lab: 余弦相似度排序，取前三
+    Lab->>Lab: 按片段 ID 合并，以 RRF 重排
+    Lab->>Lab: 与人工标注比较召回和首个相关名次
+  end
+  Lab-->>Reader: 显示三路名次、融合来源和原文入口

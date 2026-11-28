@@ -1,0 +1,1372 @@
+{
+  "model": "qwen3-embedding:0.6b",
+  "dimensions": 1024,
+  "queryPrefix": "Instruct: Given a question about an expense policy, retrieve the passage that answers it\nQuery: ",
+  "k1": 1.2,
+  "b": 0.75,
+  "candidateDepth": 3,
+  "topK": 3,
+  "rankConstant": 60,
+  "passages": [
+    {
+      "id": "expense-handbook:1",
+      "format": "PDF",
+      "title": "首次提交报销",
+      "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+      "url": "/expense-handbook.pdf#page=1"
+    },
+    {
+      "id": "expense-handbook:2",
+      "format": "PDF",
+      "title": "退回后的补正流程",
+      "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+      "url": "/expense-handbook.pdf#page=2"
+    },
+    {
+      "id": "expense-handbook:3",
+      "format": "PDF",
+      "title": "查看与处理审批进度",
+      "content": "进入「我的报销」，选择单据查看当前审批节点。\n状态为「审批中」时，可以查看节点和审批记录。\n审批通过后，在单据详情中查看付款进度。",
+      "url": "/expense-handbook.pdf#page=3"
+    },
+    {
+      "id": "receipt-policy:1",
+      "format": "Markdown",
+      "title": "缺少付款凭证",
+      "content": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\n截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+      "url": "/sources/receipt-policy#section-1"
+    },
+    {
+      "id": "receipt-policy:2",
+      "format": "Markdown",
+      "title": "发票文件命名",
+      "content": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\n同一张发票只上传一次，便于财务核对。",
+      "url": "/sources/receipt-policy#section-2"
+    },
+    {
+      "id": "travel-faq:1",
+      "format": "HTML",
+      "title": "归还多余预支款",
+      "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+      "url": "/samples/travel-faq.html#return-balance"
+    },
+    {
+      "id": "travel-faq:2",
+      "format": "HTML",
+      "title": "办理核销的时间",
+      "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+      "url": "/samples/travel-faq.html#settlement-date"
+    },
+    {
+      "id": "hybrid-policy:1",
+      "format": "HTML",
+      "title": "BX-017 差旅原件补寄",
+      "content": "出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。",
+      "url": "/samples/hybrid-policy.html#bx-017"
+    },
+    {
+      "id": "hybrid-policy:2",
+      "format": "HTML",
+      "title": "BX-071 差旅原件现场补交",
+      "content": "出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。",
+      "url": "/samples/hybrid-policy.html#bx-071"
+    },
+    {
+      "id": "hybrid-policy:3",
+      "format": "HTML",
+      "title": "CW-042 垫付金额核对",
+      "content": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。",
+      "url": "/samples/hybrid-policy.html#cw-042"
+    },
+    {
+      "id": "hybrid-policy:4",
+      "format": "HTML",
+      "title": "CW-024 垫付单号核对",
+      "content": "银行流水附言缺少原报销单编号时，补报销单详情页截图。财务据此把银行交易与原单关联。",
+      "url": "/samples/hybrid-policy.html#cw-024"
+    },
+    {
+      "id": "hybrid-policy:5",
+      "format": "HTML",
+      "title": "CL-106 纸质票据遗失登记",
+      "content": "纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。",
+      "url": "/samples/hybrid-policy.html#cl-106"
+    },
+    {
+      "id": "hybrid-policy:6",
+      "format": "HTML",
+      "title": "CL-160 纸质票据扫描归档",
+      "content": "纸质票据齐全时，按票据开具日期排列并扫描。上传归档文件后，在原报销单注明已提交扫描件。",
+      "url": "/samples/hybrid-policy.html#cl-160"
+    }
+  ],
+  "queries": [
+    {
+      "example": {
+        "id": "code-1",
+        "kind": "制度编号",
+        "question": "BX-017",
+        "expected": [
+          "hybrid-policy:1"
+        ]
+      },
+      "terms": [
+        "bx-017"
+      ],
+      "keyword": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 2.368055967283442
+        }
+      ],
+      "dense": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5443251372401909
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.434599280172295
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.29759037099495317
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.28058317728825766
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.2710330937232694
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.2673206326014205
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.2508516913362035
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.22484642769887822
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.21807362081870948
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.21191393647232507
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.18615830786124427
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.18608731945676432
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.18517788726656761
+        }
+      ],
+      "fused": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.03278688524590164,
+          "keywordRank": 1,
+          "denseRank": 1
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "dense": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "code-2",
+        "kind": "制度编号",
+        "question": "cw-042",
+        "expected": [
+          "hybrid-policy:3"
+        ]
+      },
+      "terms": [
+        "cw-042"
+      ],
+      "keyword": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 2.2292768733868304
+        }
+      ],
+      "dense": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.4241220760762854
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.3692542837026178
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.24084941573596141
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.21429621662311257
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.18500165628808776
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.18049721726416812
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.17386221085244238
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.17230381358010563
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.1622802349272084
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.14837447112007487
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.14202047328826892
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.1418997955444742
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.11673386310323754
+        }
+      ],
+      "fused": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.03278688524590164,
+          "keywordRank": 1,
+          "denseRank": 1
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "dense": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "code-3",
+        "kind": "制度编号",
+        "question": "CL-106",
+        "expected": [
+          "hybrid-policy:5"
+        ]
+      },
+      "terms": [
+        "cl-106"
+      ],
+      "keyword": [
+        {
+          "id": "hybrid-policy:5",
+          "score": 2.286710533292789
+        }
+      ],
+      "dense": [
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.3016228995741307
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.29847299870063615
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.23512445473954044
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.23119698860986418
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.22932126188920554
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.1822259527034372
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.16734996626699972
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.16127129367547882
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.16068848409771616
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.15542629808868275
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.1341079330688436
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.13148914136194453
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.13110293966526199
+        }
+      ],
+      "fused": [
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.03278688524590164,
+          "keywordRank": 1,
+          "denseRank": 1
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "dense": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "paraphrase-1",
+        "kind": "同义改写",
+        "question": "财务把申请打回来了，我改好以后怎么再送审？",
+        "expected": [
+          "expense-handbook:2"
+        ]
+      },
+      "terms": [
+        "财务",
+        "务把",
+        "把申",
+        "申请",
+        "请打",
+        "打回",
+        "回来",
+        "来了",
+        "我改",
+        "改好",
+        "好以",
+        "以后",
+        "后怎",
+        "怎么",
+        "么再",
+        "再送",
+        "送审"
+      ],
+      "keyword": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 2.852225302936034
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.7056581262016793
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.6676665620791562
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.6617288159737093
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.6126894435182011
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.5838444304842142
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.5660773979420065
+        }
+      ],
+      "dense": [
+        {
+          "id": "expense-handbook:2",
+          "score": 0.6192450762900324
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.4913591547225826
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.4895165243088127
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.48873333856714446
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.4782568616528518
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.47757169540141026
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.4651323080719668
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.4581447853744295
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.4138570993836311
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.40431968946991775
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.3675748728568658
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.33569791995107506
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.3343995475068883
+        }
+      ],
+      "fused": [
+        {
+          "id": "expense-handbook:2",
+          "score": 0.01639344262295082,
+          "keywordRank": null,
+          "denseRank": 1
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.01639344262295082,
+          "keywordRank": 1,
+          "denseRank": null
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.016129032258064516,
+          "keywordRank": 2,
+          "denseRank": null
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.015873015873015872,
+          "keywordRank": 3,
+          "denseRank": null
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 0,
+          "recall": 0.0,
+          "reciprocalRank": 0.0
+        },
+        "dense": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "paraphrase-2",
+        "kind": "同义改写",
+        "question": "出门办事先领了一笔钱，结束还没花完，那部分该打到哪儿？",
+        "expected": [
+          "travel-faq:1"
+        ]
+      },
+      "terms": [
+        "出门",
+        "门办",
+        "办事",
+        "事先",
+        "先领",
+        "领了",
+        "了一",
+        "一笔",
+        "笔钱",
+        "结束",
+        "束还",
+        "还没",
+        "没花",
+        "花完",
+        "那部",
+        "部分",
+        "分该",
+        "该打",
+        "打到",
+        "到哪",
+        "哪儿"
+      ],
+      "keyword": [
+        {
+          "id": "travel-faq:2",
+          "score": 2.286710533292789
+        }
+      ],
+      "dense": [
+        {
+          "id": "travel-faq:1",
+          "score": 0.6250651750461933
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.5001752148528126
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.49116175456698546
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.4849270123666219
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.47660036006351536
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.47552751115494046
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.46703860114891954
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.4620986465622565
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.43755723833735577
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.43455389406588546
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.411039286923009
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.3791996054074392
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.37506235532291154
+        }
+      ],
+      "fused": [
+        {
+          "id": "travel-faq:1",
+          "score": 0.01639344262295082,
+          "keywordRank": null,
+          "denseRank": 1
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.01639344262295082,
+          "keywordRank": 1,
+          "denseRank": null
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 0,
+          "recall": 0.0,
+          "reciprocalRank": 0.0
+        },
+        "dense": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "paraphrase-3",
+        "kind": "同义改写",
+        "question": "对方开了票，我找不到转账那张纸，手机上截个图行不行？",
+        "expected": [
+          "receipt-policy:1"
+        ]
+      },
+      "terms": [
+        "对方",
+        "方开",
+        "开了",
+        "了票",
+        "我找",
+        "找不",
+        "不到",
+        "到转",
+        "转账",
+        "账那",
+        "那张",
+        "张纸",
+        "手机",
+        "机上",
+        "上截",
+        "截个",
+        "个图",
+        "图行",
+        "行不",
+        "不行"
+      ],
+      "keyword": [
+        {
+          "id": "travel-faq:1",
+          "score": 2.1925641709888772
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 1.9659332558579512
+        }
+      ],
+      "dense": [
+        {
+          "id": "receipt-policy:1",
+          "score": 0.6248949872269907
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.6049699682518287
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5778769302016131
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.557236282742234
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5539949062245347
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.5329079714243855
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.49431494492246775
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.47449411201389086
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.4604421656726765
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.4556068704347901
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.43367807525099894
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.4137077113234563
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.40365320533905663
+        }
+      ],
+      "fused": [
+        {
+          "id": "receipt-policy:1",
+          "score": 0.01639344262295082,
+          "keywordRank": null,
+          "denseRank": 1
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.01639344262295082,
+          "keywordRank": 1,
+          "denseRank": null
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.016129032258064516,
+          "keywordRank": 2,
+          "denseRank": null
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 0,
+          "recall": 0.0,
+          "reciprocalRank": 0.0
+        },
+        "dense": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "mixed-1",
+        "kind": "混合问法",
+        "question": "BX-017 的原件寄出前写什么？出门先领的钱剩下没花完又要打到哪儿？",
+        "expected": [
+          "hybrid-policy:1",
+          "travel-faq:1"
+        ]
+      },
+      "terms": [
+        "bx-017",
+        "的原",
+        "原件",
+        "件寄",
+        "寄出",
+        "出前",
+        "前写",
+        "写什",
+        "什么",
+        "出门",
+        "门先",
+        "先领",
+        "领的",
+        "的钱",
+        "钱剩",
+        "剩下",
+        "下没",
+        "没花",
+        "花完",
+        "完又",
+        "又要",
+        "要打",
+        "打到",
+        "到哪",
+        "哪儿"
+      ],
+      "keyword": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 4.833089667046769
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 2.421438857791396
+        }
+      ],
+      "dense": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.709090194485948
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.6262761930118835
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.5127649348586849
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.4776057955997663
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.47092311743488646
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.4705306375432005
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.4622192111343279
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.4358863215996714
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.43376655439502365
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.4301832420992954
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.40726353219330147
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.39024438129674155
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.3854125440443298
+        }
+      ],
+      "fused": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.03278688524590164,
+          "keywordRank": 1,
+          "denseRank": 1
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.03225806451612903,
+          "keywordRank": 2,
+          "denseRank": 2
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 1,
+          "recall": 0.5,
+          "reciprocalRank": 1.0
+        },
+        "dense": {
+          "found": 2,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 2,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "mixed-2",
+        "kind": "混合问法",
+        "question": "CW-042 说金额对不上要补什么？如果我的申请已经被打回来，改完了在哪里再送审？",
+        "expected": [
+          "hybrid-policy:3",
+          "expense-handbook:2"
+        ]
+      },
+      "terms": [
+        "cw-042",
+        "说金",
+        "金额",
+        "额对",
+        "对不",
+        "不上",
+        "上要",
+        "要补",
+        "补什",
+        "什么",
+        "如果",
+        "果我",
+        "我的",
+        "的申",
+        "申请",
+        "请已",
+        "已经",
+        "经被",
+        "被打",
+        "打回",
+        "回来",
+        "改完",
+        "完了",
+        "了在",
+        "在哪",
+        "哪里",
+        "里再",
+        "再送",
+        "送审"
+      ],
+      "keyword": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 6.377717268911944
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 2.368055967283442
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 1.6637228072625434
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 1.51632160694724
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 1.1619715284232357
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 1.0616793040867925
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 1.0293712272084115
+        }
+      ],
+      "dense": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.7408275824590653
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.6351459148683638
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.6155492314528235
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5422852525587103
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5290167951381765
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.5014425181895289
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.48072217557271474
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.47781239850615004
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.42945866129723653
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.4243146937774783
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.411567690415888
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.37842087666361424
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.32380604050016115
+        }
+      ],
+      "fused": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.03278688524590164,
+          "keywordRank": 1,
+          "denseRank": 1
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.016129032258064516,
+          "keywordRank": 2,
+          "denseRank": null
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.015873015873015872,
+          "keywordRank": null,
+          "denseRank": 3
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.015873015873015872,
+          "keywordRank": 3,
+          "denseRank": null
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 1,
+          "recall": 0.5,
+          "reciprocalRank": 1.0
+        },
+        "dense": {
+          "found": 2,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 1,
+          "recall": 0.5,
+          "reciprocalRank": 1.0
+        }
+      }
+    },
+    {
+      "example": {
+        "id": "mixed-3",
+        "kind": "混合问法",
+        "question": "CL-106 要登记什么？我手头已有电子发票，刷卡的记录找不到纸本，手机截图可以顶上吗？",
+        "expected": [
+          "hybrid-policy:5",
+          "receipt-policy:1"
+        ]
+      },
+      "terms": [
+        "cl-106",
+        "要登",
+        "登记",
+        "记什",
+        "什么",
+        "我手",
+        "手头",
+        "头已",
+        "已有",
+        "有电",
+        "电子",
+        "子发",
+        "发票",
+        "刷卡",
+        "卡的",
+        "的记",
+        "记录",
+        "录找",
+        "找不",
+        "不到",
+        "到纸",
+        "纸本",
+        "手机",
+        "机截",
+        "截图",
+        "图可",
+        "可以",
+        "以顶",
+        "顶上",
+        "上吗"
+      ],
+      "keyword": [
+        {
+          "id": "receipt-policy:1",
+          "score": 11.13532266374085
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 6.362027361788424
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 6.113221036385326
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 2.677564737090665
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 1.8428674365590085
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 1.7790144743683214
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 1.360830019628421
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 1.2967630439876758
+        }
+      ],
+      "dense": [
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.6723675613419776
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.6435911767312261
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.5746933242450121
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.5232378092578867
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5051567502683302
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.5035570523715419
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5000291792321909
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.4407369087538538
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.42112791696221596
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.41740322247682676
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.41163048925431295
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.4042692327828733
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.35403694730457314
+        }
+      ],
+      "fused": [
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.032266458495966696,
+          "keywordRank": 3,
+          "denseRank": 1
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.032266458495966696,
+          "keywordRank": 1,
+          "denseRank": 3
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.016129032258064516,
+          "keywordRank": null,
+          "denseRank": 2
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.016129032258064516,
+          "keywordRank": 2,
+          "denseRank": null
+        }
+      ],
+      "scores": {
+        "keyword": {
+          "found": 2,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "dense": {
+          "found": 2,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        },
+        "fused": {
+          "found": 2,
+          "recall": 1.0,
+          "reciprocalRank": 1.0
+        }
+      }
+    }
+  ]
+}

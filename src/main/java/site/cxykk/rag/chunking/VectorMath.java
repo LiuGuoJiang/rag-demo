@@ -1,9 +1,9 @@
 package site.cxykk.rag.chunking;
 
-final class VectorMath {
+public final class VectorMath {
   private VectorMath() {}
 
-  static Comparison cosine(float[] query, float[] document) {
+  public static Comparison cosine(float[] query, float[] document) {
     if (query.length == 0 || query.length != document.length) {
       throw new IllegalArgumentException("Expected two nonempty vectors of the same dimension");
     }
@@ -22,5 +22,5 @@ final class VectorMath {
     return new Comparison(dot, Math.sqrt(querySquared), Math.sqrt(documentSquared), similarity);
   }
 
-  record Comparison(double dot, double queryNorm, double documentNorm, double similarity) {}
+  public record Comparison(double dot, double queryNorm, double documentNorm, double similarity) {}
 }
