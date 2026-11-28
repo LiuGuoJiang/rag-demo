@@ -4,6 +4,7 @@
 
 | 版本 | 已交付内容 |
 | --- | --- |
+| `v0.8.0` | [第 8 讲](docs/08-reranking-context/README.md)，实测 RRF 候选重排、去重和上下文预算。 |
 | `v0.7.0` | [第 7 讲](docs/07-query-planning/README.md)，对照原始查询、改写、拆分和意图路由。 |
 | `v0.6.0` | [第 6 讲](docs/06-hybrid-retrieval/README.md)，比较报销案例的 BM25、向量与 RRF。 |
 | `v0.5.0` | [第 5 讲](docs/05-vector-index/README.md)，对照 pgvector 精确检索、HNSW 和元数据过滤。 |
@@ -19,7 +20,7 @@
 需要 Docker 和 Compose、`curl`、`bash` 及 SHA-256 校验工具 `shasum`。Docker 提供 JDK 21、Maven、PostgreSQL 与 Ollama。第一次准备模型需下载约 1.76 GB，并占用额外空间用于本地缓存和模型卷。
 
 ```bash
-git clone --branch v0.7.0 https://github.com/LiuGuoJiang/rag-demo.git
+git clone --branch v0.8.0 https://github.com/LiuGuoJiang/rag-demo.git
 cd rag-demo
 docker compose up -d db ollama
 bash scripts/setup-models.sh
@@ -39,6 +40,7 @@ docker compose up -d --build app
 - `python3 scripts/verify-vector-index.py` 核对 pgvector 近邻召回、执行计划和数据库延迟。[第 5 讲实跑记录](docs/05-vector-index/evidence/README.md)
 - `python3 scripts/verify-hybrid-search.py` 重算 BM25、RRF 和九题的召回与排名指标。[第 6 讲实跑记录](docs/06-hybrid-retrieval/evidence/README.md)
 - `python3 scripts/verify-query-plan.py` 核对实际子问、路由和合并后的证据覆盖。[第 7 讲实跑记录](docs/07-query-planning/evidence/README.md)
+- `python3 scripts/verify-rerank-context.py` 核对重排名次、拼接文本和证据覆盖。[第 8 讲实跑记录](docs/08-reranking-context/evidence/README.md)
 - 打开 PDF 引用是否定位到指定页，在浏览器中核验。各讲提供实操截图。
 
 ## 目录

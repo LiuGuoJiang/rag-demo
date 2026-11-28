@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>重排与上下文实验 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/rerank-context.css">
+  <script type="module" src="/rerank-context.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.8.0/docs/08-reranking-context/README.md">第 8 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>重排与选择上下文</h1>
+      <p id="lab-status" role="status">正在逐条给 RRF 候选打分，首次访问需要等待。</p>
+      <noscript>启用 JavaScript 可查看实验结果。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="ranking-heading">
+        <h2 id="ranking-heading">同一批候选的名次变化</h2>
+        <p id="model-info" class="note"></p>
+        <label for="question">复合问题</label>
+        <select id="question"></select>
+        <p id="ranking-summary" class="note" role="status"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="重排前后名次对照">
+          <table class="rerank-table">
+            <thead><tr><th scope="col">原文片段</th><th scope="col">RRF 名次</th><th scope="col">模型分</th><th scope="col">重排名次</th></tr></thead>
+            <tbody id="rankings"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="budget-heading">
+        <h2 id="budget-heading">同一预算下的上下文取舍</h2>
+        <p class="note">重排第一条之后插入一个同正文、不同 ID 的副本。预算按 Unicode 码点计。</p>
+        <label for="budget">上下文预算</label>
+        <select id="budget"></select>
+        <div id="packed" class="packing-grid"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

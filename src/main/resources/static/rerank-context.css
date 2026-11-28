@@ -1,0 +1,15 @@
+#experiment { grid-template-columns: minmax(0, 1fr); }
+#budget { max-width: 15rem; }
+.rerank-table th, .rerank-table td { padding: 5px 8px; font-variant-numeric: tabular-nums; }
+.rerank-table th[scope="row"] { font-weight: 550; }
+.rerank-table td:last-child { font-weight: 650; }
+.relevant { color: var(--blue); font-weight: 650; }
+.packing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 9px; }
+.packing-grid h3 { margin: 0 0 4px; font-size: .9rem; }
+.packing-grid ul { list-style: none; padding: 0; margin: 6px 0 0; }
+.packing-grid li { display: flex; justify-content: space-between; gap: 6px; padding-block: 2px; border-top: 1px solid var(--line); }
+.packing-grid li span:last-child { flex: none; color: var(--muted); }
+.packing-grid pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 660px) {
+  .packing-grid { grid-template-columns: minmax(0, 1fr); }
+}

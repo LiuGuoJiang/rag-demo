@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Lab as 重排与上下文实验
+  participant RRF as BM25 + 向量 + RRF
+  participant Model as Ollama 相关性打分
+  Reader->>Lab: 选择复合问题
+  Lab->>RRF: 按第 6 讲的窗口检索
+  RRF-->>Lab: 固定的 RRF 并集和名次
+  loop 每个候选
+    Lab->>Model: 原问题、标题和正文
+    Model-->>Lab: 0 至 3 分
+  end
+  Lab->>Lab: 按分数重排，同分沿用 RRF 名次
+  Lab->>Lab: 复核前三条证据，插入一份模拟副本
+  Lab->>Lab: 逐预算比较保留副本和按正文去重
+  Lab-->>Reader: 名次、跳过原因、原文与证据覆盖
