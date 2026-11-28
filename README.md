@@ -4,6 +4,7 @@
 
 | 版本 | 已交付内容 |
 | --- | --- |
+| `v0.10.0` | [第 10 讲](docs/10-evaluation-baseline/README.md)，对照三种检索方案的召回、排名、引用和延迟。 |
 | `v0.9.0` | [第 9 讲](docs/09-grounded-generation/README.md)，实测生成、逐条引用、证据冲突和资料无答案。 |
 | `v0.8.0` | [第 8 讲](docs/08-reranking-context/README.md)，实测 RRF 候选重排、去重和上下文预算。 |
 | `v0.7.0` | [第 7 讲](docs/07-query-planning/README.md)，对照原始查询、改写、拆分和意图路由。 |
@@ -21,7 +22,7 @@
 需要 Docker 和 Compose、`curl`、`bash` 及 SHA-256 校验工具 `shasum`。Docker 提供 JDK 21、Maven、PostgreSQL 与 Ollama。第一次准备模型需下载约 1.76 GB，并占用额外空间用于本地缓存和模型卷。
 
 ```bash
-git clone --branch v0.9.0 https://github.com/LiuGuoJiang/rag-demo.git
+git clone --branch v0.10.0 https://github.com/LiuGuoJiang/rag-demo.git
 cd rag-demo
 docker compose up -d db ollama
 bash scripts/setup-models.sh
@@ -43,6 +44,7 @@ docker compose up -d --build app
 - `python3 scripts/verify-query-plan.py` 核对实际子问、路由和合并后的证据覆盖。[第 7 讲实跑记录](docs/07-query-planning/evidence/README.md)
 - `python3 scripts/verify-rerank-context.py` 核对重排名次、拼接文本和证据覆盖。[第 8 讲实跑记录](docs/08-reranking-context/evidence/README.md)
 - `python3 scripts/verify-generation.py` 核对三种回答、引文原句、出处定位和两份模型草稿。[第 9 讲实跑记录](docs/09-grounded-generation/evidence/README.md)
+- `python3 scripts/verify-evaluation.py` 实跑三种检索方案并对照人工标注，可用 `--replay` 重算指标。[第 10 讲实跑记录](docs/10-evaluation-baseline/evidence/README.md)
 - 打开 PDF 引用是否定位到指定页，在浏览器中核验。各讲提供实操截图。
 
 ## 目录

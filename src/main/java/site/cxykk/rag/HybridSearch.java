@@ -55,10 +55,18 @@ final class HybridSearch {
     List<Hit> keyword = IntStream.of(candidates)
         .mapToObj(i -> new Hit(passages.get(i).id(), keywords.score(i, terms)))
         .filter(hit -> hit.score() > 0).sorted(HybridRanking.BY_SCORE).toList();
-    List<Hit> dense = IntStream.of(candidates)
+    List<Hit> dense = dense(query, candidates);
+    return new Ranking(terms, keyword, dense, HybridRanking.fuse(keyword, dense));
+  }
+
+  List<Hit> dense(float[] query) {
+    return dense(query, IntStream.range(0, passages.size()).toArray());
+  }
+
+  private List<Hit> dense(float[] query, int[] candidates) {
+    return IntStream.of(candidates)
         .mapToObj(i -> new Hit(passages.get(i).id(), VectorMath.cosine(query, vectors.get(i)).similarity()))
         .sorted(HybridRanking.BY_SCORE).toList();
-    return new Ranking(terms, keyword, dense, HybridRanking.fuse(keyword, dense));
   }
 
   record Passage(String id, String format, String title, String content, String url) {

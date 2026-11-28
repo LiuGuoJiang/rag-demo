@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Run as Python 评测脚本
+  participant Gold as 固定问题与出处
+  participant Lab as Java 评测接口
+  participant Model as 本地 Ollama
+  Reader->>Run: 运行三轮对照
+  Run->>Gold: 读取标注并记录 SHA-256
+  loop 每题轮换三种方案
+    Run->>Lab: 只发问题和方案，开启 HTTP 计时
+    Lab->>Model: 生成查询向量
+    alt 纯向量
+      Lab->>Lab: 余弦相似度排序
+    else 混合或混合加重排
+      Lab->>Lab: BM25 和向量候选做 RRF
+      opt 方案启用重排
+        Lab->>Model: 逐候选评相关性，同分沿用 RRF 顺序
+      end
+    end
+    Lab->>Model: 同一提示词与前三段原文
+    Lab-->>Run: 候选、引文草稿和两段服务端时间
+    Run->>Gold: 计算召回、排名，核对每条引用
+  end
+  Run-->>Reader: 逐题结果、汇总、退步题及原始记录

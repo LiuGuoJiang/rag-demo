@@ -1,0 +1,28 @@
+.baseline-links { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 12px; font-size: .86rem; }
+.baseline-links .note { margin: 0; }
+#experiment > .lab-panel { min-width: 0; }
+#case { max-width: 765px; padding: 6px 9px; border: 1px solid #a7b9cc; border-radius: 6px; background: var(--paper); }
+#case-heading + label { margin-top: 8px; }
+#case-heading { scroll-margin-top: 14px; }
+#totals th { font-weight: 650; }
+#totals small { margin-left: 4px; color: var(--muted); }
+#gold, .declines { margin: 6px 0 0; padding-left: 1.3rem; font-size: .86rem; }
+#gold li + li, .declines li + li { margin-top: 4px; }
+.case-link { background: transparent; border: 0; color: var(--blue); padding: 0; text-decoration: underline; text-underline-offset: .17em; }
+.routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.route { border: 1px solid var(--line); border-radius: 8px; padding: 11px; min-width: 0; font-size: .85rem; }
+h3 { font-size: .95rem; margin: 9px 0 3px; }
+.route h3 { margin-top: 0; }
+.route h4 { margin: 8px 0 3px; font-size: .84rem; }
+.route .note { margin-top: 3px; }
+.route ol, .route ul { margin: 3px 0 0; padding-inline-start: 1.2rem; }
+.route li { overflow-wrap: anywhere; }
+.route li + li { margin-top: 3px; }
+.route .hit { color: var(--blue); font-weight: 650; }
+.route .quote { margin-top: 7px; border-left: 2px solid var(--line); padding-left: 7px; }
+.route .quote[data-outcome="supported"] { border-color: #4d84cb; }
+.route .quote[data-outcome="off-target"], .route .quote[data-outcome="quote-mismatch"] { border-color: #ad7021; }
+.route pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--ground); padding: 7px; margin: 4px 0 0; border-radius: 5px; }
+@media (max-width: 760px) {
+  .routes { grid-template-columns: 1fr; }
+}

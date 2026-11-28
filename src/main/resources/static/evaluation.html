@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>建立评测基线 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/evaluation.css">
+  <script type="module" src="/evaluation.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.10.0/docs/10-evaluation-baseline/README.md">第 10 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>建立评测基线</h1>
+      <p>用同一套报销题比较纯向量、混合检索和混合加重排。</p>
+    </div>
+    <div class="baseline-links">
+      <p id="report-status" class="note" role="status">正在读取实跑基线。</p>
+      <a href="/samples/evaluation-baseline.json" download>下载实跑 JSON</a>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">三种方案对照</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="评测指标总表">
+          <table>
+            <thead><tr>
+              <th scope="col">方案</th><th scope="col">Recall@3</th><th scope="col">MRR@3</th>
+              <th scope="col">引用准确率</th><th scope="col">引用覆盖率</th>
+              <th scope="col">检索 P50 / P95</th><th scope="col">HTTP P50 / P95</th>
+            </tr></thead>
+            <tbody id="totals"></tbody>
+          </table>
+        </div>
+        <p id="protocol" class="note"></p>
+      </section>
+      <section class="lab-panel" aria-labelledby="decline-heading">
+        <h2 id="decline-heading">有指标下降的题</h2>
+        <ul id="declines" class="declines"></ul>
+      </section>
+      <section class="lab-panel" aria-labelledby="case-heading">
+        <h2 id="case-heading" tabindex="-1">逐题核对</h2>
+        <label for="case">评测问题</label>
+        <select id="case"></select>
+        <h3>人工标注</h3>
+        <ul id="gold" class="gold"></ul>
+        <div id="routes" class="routes"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

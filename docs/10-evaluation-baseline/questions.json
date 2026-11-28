@@ -1,0 +1,113 @@
+{
+  "version": "expense-eval-v1",
+  "questions": [
+    {
+      "id": "code-1",
+      "kind": "制度编号",
+      "question": "按 BX-017，差旅报销的原件补寄到哪儿？",
+      "facts": [
+        {"label": "原件邮寄地址", "sourceId": "hybrid-policy:1", "url": "/samples/hybrid-policy.html#bx-017", "span": "邮寄到财务收件处"}
+      ]
+    },
+    {
+      "id": "code-2",
+      "kind": "制度编号",
+      "question": "按 cw-042，垫付金额不一致要补交什么？",
+      "facts": [
+        {"label": "补交材料", "sourceId": "hybrid-policy:3", "url": "/samples/hybrid-policy.html#cw-042", "span": "补银行交易明细"}
+      ]
+    },
+    {
+      "id": "code-3",
+      "kind": "制度编号",
+      "question": "CL-106 说纸质票据丢了要登记什么？",
+      "facts": [
+        {"label": "登记项目", "sourceId": "hybrid-policy:5", "url": "/samples/hybrid-policy.html#cl-106", "span": "票据开具日期、金额和遗失原因"}
+      ]
+    },
+    {
+      "id": "paraphrase-1",
+      "kind": "同义改写",
+      "question": "财务把申请打回来了，我改好以后怎么再送审？",
+      "facts": [
+        {"label": "再次送审的操作", "sourceId": "expense-handbook:2", "url": "/expense-handbook.pdf#page=2", "span": "在原单底部点击「重新提交」"}
+      ]
+    },
+    {
+      "id": "paraphrase-2",
+      "kind": "同义改写",
+      "question": "出门办事先领了一笔钱，结束还没花完，那部分该打到哪儿？",
+      "facts": [
+        {"label": "预支余额退回账户", "sourceId": "travel-faq:1", "url": "/samples/travel-faq.html#return-balance", "span": "把多余预支款转回公司财务账户"}
+      ]
+    },
+    {
+      "id": "paraphrase-3",
+      "kind": "同义改写",
+      "question": "对方开了票，我找不到转账那张纸，手机上截个图行不行？",
+      "facts": [
+        {"label": "截图能否补充付款凭证", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "可以上传可核对的支付记录截图作为付款凭证"}
+      ]
+    },
+    {
+      "id": "mixed-1",
+      "kind": "复合问题",
+      "question": "BX-017 的原件寄出前写什么？出门先领的钱剩下没花完又要打到哪儿？",
+      "facts": [
+        {"label": "邮寄前的标注", "sourceId": "hybrid-policy:1", "url": "/samples/hybrid-policy.html#bx-017", "span": "包裹外包装标注报销单号"},
+        {"label": "预支余额退回账户", "sourceId": "travel-faq:1", "url": "/samples/travel-faq.html#return-balance", "span": "把多余预支款转回公司财务账户"}
+      ]
+    },
+    {
+      "id": "mixed-2",
+      "kind": "复合问题",
+      "question": "CW-042 说金额对不上要补什么？如果我的申请已经被打回来，改完了在哪里再送审？",
+      "facts": [
+        {"label": "金额不符要补的材料", "sourceId": "hybrid-policy:3", "url": "/samples/hybrid-policy.html#cw-042", "span": "补银行交易明细"},
+        {"label": "再次送审的操作", "sourceId": "expense-handbook:2", "url": "/expense-handbook.pdf#page=2", "span": "在原单底部点击「重新提交」"}
+      ]
+    },
+    {
+      "id": "mixed-3",
+      "kind": "复合问题",
+      "question": "CL-106 要登记什么？我手头已有电子发票，刷卡的记录找不到纸本，手机截图可以顶上吗？",
+      "facts": [
+        {"label": "票据遗失登记项目", "sourceId": "hybrid-policy:5", "url": "/samples/hybrid-policy.html#cl-106", "span": "票据开具日期、金额和遗失原因"},
+        {"label": "截图能否补充付款凭证", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "可以上传可核对的支付记录截图作为付款凭证"}
+      ]
+    },
+    {
+      "id": "detail-1",
+      "kind": "同义改写",
+      "question": "手机截图能不能代替付款证明？截图要能看见哪些信息？",
+      "facts": [
+        {"label": "截图能否补充付款凭证", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "可以上传可核对的支付记录截图作为付款凭证"},
+        {"label": "截图需要保留的信息", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "付款日期、实际支付金额和收款方"}
+      ]
+    },
+    {
+      "id": "detail-2",
+      "kind": "复合问题",
+      "question": "报销提交后，在哪儿看走到哪个审批环节？审批通过以后去哪儿看付款进度？",
+      "facts": [
+        {"label": "查看当前审批节点", "sourceId": "expense-handbook:3", "url": "/expense-handbook.pdf#page=3", "span": "进入「我的报销」，选择单据查看当前审批节点"},
+        {"label": "查看付款进度", "sourceId": "expense-handbook:3", "url": "/expense-handbook.pdf#page=3", "span": "在单据详情中查看付款进度"}
+      ]
+    },
+    {
+      "id": "detail-3",
+      "kind": "复合问题",
+      "question": "先领的差旅费剩了一点，转回去后回单放哪儿？出差结束后最晚几天内提交预支款核销材料？",
+      "facts": [
+        {"label": "转账回单上传位置", "sourceId": "travel-faq:1", "url": "/samples/travel-faq.html#return-balance", "span": "把回单上传到核销记录"},
+        {"label": "核销材料提交期限", "sourceId": "travel-faq:2", "url": "/samples/travel-faq.html#settlement-date", "span": "在五个工作日内提交差旅预支款核销材料"}
+      ]
+    },
+    {
+      "id": "missing-1",
+      "kind": "资料无答案",
+      "question": "报销单获批后，款项几天内到账？",
+      "facts": []
+    }
+  ]
+}

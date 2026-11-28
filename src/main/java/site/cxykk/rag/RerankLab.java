@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.ai.embedding.EmbeddingModel;
@@ -48,13 +49,8 @@ class RerankLab {
   private CaseResult run(HybridSearch search, Example example, float[] vector) {
     var passages = search.passages().stream().collect(Collectors.toMap(Passage::id, Function.identity()));
     var fused = search.rank(example.question(), vector, passage -> true).fused();
-    var candidates = new ArrayList<Candidate>();
-    for (int i = 0; i < fused.size(); i++) {
-      var hit = fused.get(i);
-      candidates.add(new Candidate(hit.id(), i + 1, hit.score(), judge.score(example.question(), passages.get(hit.id()))));
-    }
-    List<Candidate> reranked = candidates.stream().sorted(
-        Comparator.comparingInt(Candidate::judgeScore).reversed().thenComparingInt(Candidate::rrfRank)).toList();
+    var candidates = scoreCandidates(example.question(), fused, passages, judge);
+    List<Candidate> reranked = rerank(candidates);
     List<String> originalOrder = candidates.stream().map(Candidate::id).toList();
     List<String> newOrder = reranked.stream().map(Candidate::id).toList();
     var items = new ArrayList<>(newOrder.stream().map(passages::get)
@@ -69,6 +65,21 @@ class RerankLab {
     }
     return new CaseResult(example, List.copyOf(candidates), newOrder, HybridRanking.measure(originalOrder, example.expected()),
         HybridRanking.measure(newOrder, example.expected()), List.copyOf(items), List.copyOf(packed));
+  }
+
+  static List<Candidate> scoreCandidates(String question, List<HybridRanking.FusedHit> fused,
+                                         Map<String, Passage> passages, OllamaRelevanceJudge judge) {
+    var candidates = new ArrayList<Candidate>();
+    for (int i = 0; i < fused.size(); i++) {
+      var hit = fused.get(i);
+      candidates.add(new Candidate(hit.id(), i + 1, hit.score(), judge.score(question, passages.get(hit.id()))));
+    }
+    return List.copyOf(candidates);
+  }
+
+  static List<Candidate> rerank(List<Candidate> candidates) {
+    return candidates.stream().sorted(
+        Comparator.comparingInt(Candidate::judgeScore).reversed().thenComparingInt(Candidate::rrfRank)).toList();
   }
 
   record Candidate(String id, int rrfRank, double rrfScore, int judgeScore) {}
