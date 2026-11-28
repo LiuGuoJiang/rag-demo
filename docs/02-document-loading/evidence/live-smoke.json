@@ -1,0 +1,208 @@
+{
+  "initialSections": 7,
+  "formatCounts": {
+    "PDF": 3,
+    "Markdown": 2,
+    "HTML": 2
+  },
+  "indexedSections": [
+    {
+      "documentId": "expense-handbook",
+      "format": "PDF",
+      "documentTitle": "报销操作手册",
+      "sectionNumber": 1,
+      "title": "首次提交报销",
+      "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+      "sourceUrl": "/expense-handbook.pdf#page=1"
+    },
+    {
+      "documentId": "expense-handbook",
+      "format": "PDF",
+      "documentTitle": "报销操作手册",
+      "sectionNumber": 2,
+      "title": "退回后的补正流程",
+      "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+      "sourceUrl": "/expense-handbook.pdf#page=2"
+    },
+    {
+      "documentId": "expense-handbook",
+      "format": "PDF",
+      "documentTitle": "报销操作手册",
+      "sectionNumber": 3,
+      "title": "查看与处理审批进度",
+      "content": "进入「我的报销」，选择单据查看当前审批节点。\n状态为「审批中」时，可以查看节点和审批记录。\n审批通过后，在单据详情中查看付款进度。",
+      "sourceUrl": "/expense-handbook.pdf#page=3"
+    },
+    {
+      "documentId": "receipt-policy",
+      "format": "Markdown",
+      "documentTitle": "电子发票与付款凭证指引",
+      "sectionNumber": 1,
+      "title": "缺少付款凭证",
+      "content": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\n截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+      "sourceUrl": "/sources/receipt-policy#section-1"
+    },
+    {
+      "documentId": "receipt-policy",
+      "format": "Markdown",
+      "documentTitle": "电子发票与付款凭证指引",
+      "sectionNumber": 2,
+      "title": "发票文件命名",
+      "content": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\n同一张发票只上传一次，便于财务核对。",
+      "sourceUrl": "/sources/receipt-policy#section-2"
+    },
+    {
+      "documentId": "travel-faq",
+      "format": "HTML",
+      "documentTitle": "差旅预支款常见问题",
+      "sectionNumber": 1,
+      "title": "归还多余预支款",
+      "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+      "sourceUrl": "/samples/travel-faq.html#return-balance"
+    },
+    {
+      "documentId": "travel-faq",
+      "format": "HTML",
+      "documentTitle": "差旅预支款常见问题",
+      "sectionNumber": 2,
+      "title": "办理核销的时间",
+      "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+      "sourceUrl": "/samples/travel-faq.html#settlement-date"
+    }
+  ],
+  "repeatImportKeptSameSections": true,
+  "cases": [
+    {
+      "question": "报销单被退回后怎么重新提交？",
+      "response": {
+        "answer": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+        "hits": [
+          {
+            "section": {
+              "documentId": "expense-handbook",
+              "format": "PDF",
+              "documentTitle": "报销操作手册",
+              "sectionNumber": 2,
+              "title": "退回后的补正流程",
+              "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+              "sourceUrl": "/expense-handbook.pdf#page=2"
+            },
+            "similarity": 0.8066646917667804
+          },
+          {
+            "section": {
+              "documentId": "expense-handbook",
+              "format": "PDF",
+              "documentTitle": "报销操作手册",
+              "sectionNumber": 1,
+              "title": "首次提交报销",
+              "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+              "sourceUrl": "/expense-handbook.pdf#page=1"
+            },
+            "similarity": 0.5743517279625592
+          }
+        ],
+        "source": {
+          "documentId": "expense-handbook",
+          "format": "PDF",
+          "documentTitle": "报销操作手册",
+          "sectionNumber": 2,
+          "title": "退回后的补正流程",
+          "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+          "sourceUrl": "/expense-handbook.pdf#page=2"
+        },
+        "retrievalMillis": 71,
+        "totalMillis": 3225
+      },
+      "sourceHttpStatus": 200
+    },
+    {
+      "question": "只有电子发票，缺少付款凭证怎么办？",
+      "response": {
+        "answer": "缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。截图需要显示付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+        "hits": [
+          {
+            "section": {
+              "documentId": "receipt-policy",
+              "format": "Markdown",
+              "documentTitle": "电子发票与付款凭证指引",
+              "sectionNumber": 1,
+              "title": "缺少付款凭证",
+              "content": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\n截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+              "sourceUrl": "/sources/receipt-policy#section-1"
+            },
+            "similarity": 0.8847050471867677
+          },
+          {
+            "section": {
+              "documentId": "receipt-policy",
+              "format": "Markdown",
+              "documentTitle": "电子发票与付款凭证指引",
+              "sectionNumber": 2,
+              "title": "发票文件命名",
+              "content": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\n同一张发票只上传一次，便于财务核对。",
+              "sourceUrl": "/sources/receipt-policy#section-2"
+            },
+            "similarity": 0.5616694896906173
+          }
+        ],
+        "source": {
+          "documentId": "receipt-policy",
+          "format": "Markdown",
+          "documentTitle": "电子发票与付款凭证指引",
+          "sectionNumber": 1,
+          "title": "缺少付款凭证",
+          "content": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\n截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+          "sourceUrl": "/sources/receipt-policy#section-1"
+        },
+        "retrievalMillis": 637,
+        "totalMillis": 3055
+      },
+      "sourceHttpStatus": 200
+    },
+    {
+      "question": "多余的差旅预支款要转到哪里，附言写什么，转账回单上传到哪里？",
+      "response": {
+        "answer": "多余的差旅预支款要转到公司财务账户，附言写原预支单编号，转账回单上传到核销记录。",
+        "hits": [
+          {
+            "section": {
+              "documentId": "travel-faq",
+              "format": "HTML",
+              "documentTitle": "差旅预支款常见问题",
+              "sectionNumber": 1,
+              "title": "归还多余预支款",
+              "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+              "sourceUrl": "/samples/travel-faq.html#return-balance"
+            },
+            "similarity": 0.77911150144212
+          },
+          {
+            "section": {
+              "documentId": "travel-faq",
+              "format": "HTML",
+              "documentTitle": "差旅预支款常见问题",
+              "sectionNumber": 2,
+              "title": "办理核销的时间",
+              "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+              "sourceUrl": "/samples/travel-faq.html#settlement-date"
+            },
+            "similarity": 0.5704925402265288
+          }
+        ],
+        "source": {
+          "documentId": "travel-faq",
+          "format": "HTML",
+          "documentTitle": "差旅预支款常见问题",
+          "sectionNumber": 1,
+          "title": "归还多余预支款",
+          "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+          "sourceUrl": "/samples/travel-faq.html#return-balance"
+        },
+        "retrievalMillis": 661,
+        "totalMillis": 2933
+      },
+      "sourceHttpStatus": 200
+    }
+  ]
+}

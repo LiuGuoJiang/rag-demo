@@ -24,18 +24,32 @@ h2 { font-size: 1.07rem; line-height: 1.3; }
 .intro p { margin-top: 5px; color: var(--muted); }
 .workspace { display: grid; grid-template-columns: minmax(205px, .48fr) minmax(0, 1fr); padding-bottom: 34px; align-items: start; gap: 18px; }
 .library, .question-pane { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-.document { display: block; margin: 12px 0; font-weight: 600; }
-.document span { display: block; font-size: .825rem; font-weight: 400; }
 button, input { font: inherit; }
 button { background: var(--blue); border: 1px solid var(--blue); color: white; padding: 6px 15px; border-radius: 6px; cursor: pointer; }
 button:disabled { opacity: .62; cursor: wait; }
 button.quiet { background: var(--tint); color: var(--blue); border-color: #adcaee; font-size: .9rem; }
 .note { color: var(--muted); font-size: .83rem; margin-top: 7px; }
 .note:empty { display: none; }
-#pages { list-style: none; padding: 0; margin: 10px 0 0; }
-#pages:empty { margin: 0; }
-#pages li { padding: 9px 0; border-top: 1px solid var(--line); font-size: .875rem; }
-#pages span { display: block; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.documents { list-style: none; padding: 0; margin: 10px 0 0; }
+.documents:empty { margin: 0; }
+.documents > li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; }
+.document-format { margin-left: .5rem; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.sections { list-style: none; margin: 3px 0 0; padding: 0; }
+.sections li { padding: 1px 0; }
+.examples { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.examples .quiet { font-size: .78rem; padding: 2px 7px; }
+.reading {
+  max-width: 800px;
+  margin-block: 28px;
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.reading h1 { margin-bottom: 14px; }
+.reading h2 { margin-top: 20px; margin-bottom: 5px; }
+.reading h2:target { color: var(--blue); background: var(--tint); }
+.reading p + p { margin-top: 5px; }
 form { margin: 9px 0 0; }
 label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .83rem; }
 .input-line { display: flex; align-items: stretch; gap: 8px; }

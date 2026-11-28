@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant App as Spring Boot
+  participant Model as Ollama
+  participant DB as PostgreSQL / pgvector
+  rect rgb(238, 244, 252)
+    Reader->>App: 导入示例资料
+    App->>Model: 计算资料片段向量
+    App->>DB: 保存文本、向量和出处
+  end
+  Reader->>App: 提出报销问题
+  App->>Model: 计算问题向量
+  App->>DB: 找到相近的资料片段
+  DB-->>App: 返回片段及出处
+  App->>Model: 按首条片段生成回答
+  App-->>Reader: 显示回答和出处链接

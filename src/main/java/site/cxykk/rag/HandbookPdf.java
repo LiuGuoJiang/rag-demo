@@ -34,9 +34,5 @@ final class HandbookPdf {
     return pages;
   }
 
-  record Page(int page, String title, String content) {
-    String passage() {
-      return title + "\n" + content;
-    }
-  }
+  record Page(int page, String title, String content) {}
 }

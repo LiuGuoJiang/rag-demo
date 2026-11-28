@@ -3,8 +3,12 @@ const indexStatus = byId('index-status');
 const queryStatus = byId('query-status');
 const importButton = byId('import');
 const submitButton = byId('submit');
+const questionInput = byId('question');
+const libraryUrl = '/api/library';
 
-const pdfPage = (page) => '/expense-handbook.pdf#page=' + page;
+function locationLabel({format, sectionNumber}) {
+  return format === 'PDF' ? '第 ' + sectionNumber + ' 页' : '第 ' + sectionNumber + ' 节';
+}
 
 async function request(path, options) {
   const response = await fetch(path, options);
@@ -12,49 +16,80 @@ async function request(path, options) {
   return response.json();
 }
 
-function showIndex(pages) {
-  indexStatus.textContent = pages.length ? '已入库 ' + pages.length + ' 页 · 每页一个片段' : '待导入示例手册';
-  submitButton.disabled = pages.length === 0;
-  byId('pages').replaceChildren(...pages.map(({page, title}) => {
-    const entry = document.createElement('li');
+function showIndex(sections) {
+  const documents = new Map();
+  for (const section of sections) {
+    const entries = documents.get(section.documentId) ?? [];
+    entries.push(section);
+    documents.set(section.documentId, entries);
+  }
+  indexStatus.textContent = sections.length
+    ? '已入库 ' + documents.size + ' 份资料 · ' + sections.length + ' 个片段'
+    : '待导入示例资料';
+  submitButton.disabled = sections.length === 0;
+  byId('documents').replaceChildren(...Array.from(documents.values(), (entries) => {
+    const firstSection = entries[0];
+    const item = document.createElement('li');
     const heading = document.createElement('strong');
-    heading.textContent = title;
-    const label = document.createElement('span');
-    label.textContent = 'PDF 第 ' + page + ' 页';
-    entry.append(heading, label);
-    return entry;
+    heading.textContent = firstSection.documentTitle;
+    const format = document.createElement('span');
+    format.className = 'document-format';
+    format.textContent = firstSection.format;
+    const links = document.createElement('ul');
+    links.className = 'sections';
+    for (const section of entries) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = section.sourceUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = section.title + ' · ' + locationLabel(section);
+      row.append(link);
+      links.append(row);
+    }
+    item.append(heading, format, links);
+    return item;
   }));
 }
 
 function showAnswer(result) {
   byId('answer').textContent = result.answer;
-  const source = byId('source');
-  source.href = pdfPage(result.sourcePage);
-  source.textContent = '查看生成所用原文 · PDF 第 ' + result.sourcePage + ' 页';
-  byId('hits').replaceChildren(...result.hits.map(({page, title, content, similarity}, index) => {
+  const sourceLink = byId('source');
+  const source = result.source;
+  sourceLink.href = source.sourceUrl;
+  sourceLink.textContent = '查看出处 · ' + source.format + ' · ' + locationLabel(source);
+  byId('hits').replaceChildren(...result.hits.map(({section, similarity}, index) => {
     const item = document.createElement('li');
     const score = document.createElement('span');
     score.className = 'score';
     score.textContent = similarity.toFixed(3);
     const heading = document.createElement('strong');
-    heading.textContent = (index + 1) + '. ' + title + ' · 第 ' + page + ' 页';
+    heading.textContent = (index + 1) + '. ' + section.title + ' · ' + section.format + ' ' + locationLabel(section);
     const snippet = document.createElement('p');
-    snippet.textContent = content.split('\n')[0];
+    snippet.textContent = section.content.split('\n')[0];
     item.append(score, heading, snippet);
     return item;
   }));
   byId('result').hidden = false;
 }
 
+document.querySelectorAll('[data-question]').forEach((button) => {
+  button.addEventListener('click', () => {
+    questionInput.value = button.dataset.question;
+    questionInput.focus();
+  });
+});
+
 byId('ask').addEventListener('submit', async (event) => {
   event.preventDefault();
-  const question = byId('question').value.trim();
+  const question = questionInput.value.trim();
   if (!question) return;
   submitButton.disabled = true;
+  importButton.disabled = true;
   byId('result').hidden = true;
   queryStatus.textContent = '正在检索资料并生成回答…';
   try {
-    showAnswer(await request('/api/ask', {
+    showAnswer(await request(libraryUrl + '/ask', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({question})
@@ -64,24 +99,30 @@ byId('ask').addEventListener('submit', async (event) => {
     queryStatus.textContent = '查询失败，可以重试。' + error.message;
   } finally {
     submitButton.disabled = false;
+    importButton.disabled = false;
   }
 });
 
 importButton.addEventListener('click', async () => {
+  const couldQuery = !submitButton.disabled;
+  submitButton.disabled = true;
   importButton.disabled = true;
-  indexStatus.textContent = '正在提取 PDF 文本并计算向量…';
+  indexStatus.textContent = '正在解析三份资料并计算向量…';
   try {
-    showIndex(await request('/api/index', {method: 'POST'}));
+    showIndex(await request(libraryUrl, {method: 'POST'}));
   } catch (error) {
     indexStatus.textContent = '导入失败，可以重试。' + error.message;
+    submitButton.disabled = !couldQuery;
   } finally {
     importButton.disabled = false;
   }
 });
 
-submitButton.disabled = true;
+importButton.disabled = true;
 try {
-  showIndex(await request('/api/index'));
+  showIndex(await request(libraryUrl));
 } catch (error) {
   indexStatus.textContent = '索引读取失败。' + error.message;
+} finally {
+  importButton.disabled = false;
 }
