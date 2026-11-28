@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>查询改写、分解和路由实验 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/query-planning.css">
+  <script type="module" src="/query-planning.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.7.0/docs/07-query-planning/README.md">第 7 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>查询改写、分解和路由</h1>
+      <p id="lab-status" role="status">正在计算查询和意图向量，首次访问需要等待。</p>
+      <noscript>启用 JavaScript 可查看实验结果。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="overview">
+        <h2 id="overview">同一组问题的检索对照</h2>
+        <p id="setup" class="note"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="查询策略指标">
+          <table class="plan-table">
+            <thead><tr><th scope="col">策略</th><th scope="col">Recall@3</th><th scope="col">MRR@3</th><th scope="col">证据齐全</th></tr></thead>
+            <tbody id="metrics"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="compare">
+        <h2 id="compare">逐题查看前三条</h2>
+        <label for="case">问题</label>
+        <select id="case"></select>
+        <p class="note" id="expected" role="status"></p>
+        <div class="plan-grid" id="rankings"></div>
+      </section>
+      <section class="lab-panel" aria-labelledby="inspection">
+        <h2 id="inspection">实际提交的检索请求</h2>
+        <label for="strategy">策略</label>
+        <select id="strategy"></select>
+        <div class="step-grid" id="steps"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2781 @@
+{
+  "model": "qwen3-embedding:0.6b",
+  "dimensions": 1024,
+  "candidateDepth": 3,
+  "topK": 3,
+  "rankConstant": 60,
+  "minSimilarity": 0.44,
+  "minMargin": 0.04,
+  "intents": [
+    {
+      "id": "expense-handbook",
+      "label": "报销操作手册",
+      "description": "报销申请退回补正、修改原报销单、重新提交审批、查看付款进度"
+    },
+    {
+      "id": "receipt-policy",
+      "label": "付款凭证指引",
+      "description": "电子发票缺少付款凭证，上传银行支付记录或手机付款截图，电子发票文件命名"
+    },
+    {
+      "id": "travel-faq",
+      "label": "差旅预支款问答",
+      "description": "出差预支款核销，归还没花完的差旅预支款余额，退回公司财务账户"
+    }
+  ],
+  "passages": [
+    {
+      "id": "expense-handbook:1",
+      "format": "PDF",
+      "title": "首次提交报销",
+      "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+      "url": "/expense-handbook.pdf#page=1"
+    },
+    {
+      "id": "expense-handbook:2",
+      "format": "PDF",
+      "title": "退回后的补正流程",
+      "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+      "url": "/expense-handbook.pdf#page=2"
+    },
+    {
+      "id": "expense-handbook:3",
+      "format": "PDF",
+      "title": "查看与处理审批进度",
+      "content": "进入「我的报销」，选择单据查看当前审批节点。\n状态为「审批中」时，可以查看节点和审批记录。\n审批通过后，在单据详情中查看付款进度。",
+      "url": "/expense-handbook.pdf#page=3"
+    },
+    {
+      "id": "receipt-policy:1",
+      "format": "Markdown",
+      "title": "缺少付款凭证",
+      "content": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\n截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+      "url": "/sources/receipt-policy#section-1"
+    },
+    {
+      "id": "receipt-policy:2",
+      "format": "Markdown",
+      "title": "发票文件命名",
+      "content": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\n同一张发票只上传一次，便于财务核对。",
+      "url": "/sources/receipt-policy#section-2"
+    },
+    {
+      "id": "travel-faq:1",
+      "format": "HTML",
+      "title": "归还多余预支款",
+      "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+      "url": "/samples/travel-faq.html#return-balance"
+    },
+    {
+      "id": "travel-faq:2",
+      "format": "HTML",
+      "title": "办理核销的时间",
+      "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+      "url": "/samples/travel-faq.html#settlement-date"
+    },
+    {
+      "id": "hybrid-policy:1",
+      "format": "HTML",
+      "title": "BX-017 差旅原件补寄",
+      "content": "出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。",
+      "url": "/samples/hybrid-policy.html#bx-017"
+    },
+    {
+      "id": "hybrid-policy:2",
+      "format": "HTML",
+      "title": "BX-071 差旅原件现场补交",
+      "content": "出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。",
+      "url": "/samples/hybrid-policy.html#bx-071"
+    },
+    {
+      "id": "hybrid-policy:3",
+      "format": "HTML",
+      "title": "CW-042 垫付金额核对",
+      "content": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。",
+      "url": "/samples/hybrid-policy.html#cw-042"
+    },
+    {
+      "id": "hybrid-policy:4",
+      "format": "HTML",
+      "title": "CW-024 垫付单号核对",
+      "content": "银行流水附言缺少原报销单编号时，补报销单详情页截图。财务据此把银行交易与原单关联。",
+      "url": "/samples/hybrid-policy.html#cw-024"
+    },
+    {
+      "id": "hybrid-policy:5",
+      "format": "HTML",
+      "title": "CL-106 纸质票据遗失登记",
+      "content": "纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。",
+      "url": "/samples/hybrid-policy.html#cl-106"
+    },
+    {
+      "id": "hybrid-policy:6",
+      "format": "HTML",
+      "title": "CL-160 纸质票据扫描归档",
+      "content": "纸质票据齐全时，按票据开具日期排列并扫描。上传归档文件后，在原报销单注明已提交扫描件。",
+      "url": "/samples/hybrid-policy.html#cl-160"
+    }
+  ],
+  "cases": [
+    {
+      "example": {
+        "id": "code-1",
+        "kind": "制度编号",
+        "question": "BX-017",
+        "expected": [
+          "hybrid-policy:1"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "BX-017",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.368055967283442
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.5443251372401909
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.434599280172295
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.29759037099495317
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "hybrid-policy:2",
+            "hybrid-policy:6"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "请查阅编号 BX-017 对应的制度。",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.368055967283442
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 1.0563139533867287
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.9994436109312118
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.5799985683414096
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5158833673743701
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.43280121323143156
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.031746031746031744,
+                  "keywordRank": 3,
+                  "denseRank": 3
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "hybrid-policy:4",
+            "hybrid-policy:2"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "BX-017",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.368055967283442
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.5443251372401909
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.434599280172295
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.29759037099495317
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "hybrid-policy:2",
+            "hybrid-policy:6"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "BX-017",
+              "decision": {
+                "method": "exact-code",
+                "label": "编号制度",
+                "code": "bx-017",
+                "scope": "hybrid-policy:1",
+                "scores": []
+              },
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.368055967283442
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.5443251372401909
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "code-2",
+        "kind": "制度编号",
+        "question": "cw-042",
+        "expected": [
+          "hybrid-policy:3"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "cw-042",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.2292768733868304
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.4241220760762854
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.3692542837026178
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.24084941573596141
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "hybrid-policy:4",
+            "hybrid-policy:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "请查阅编号 cw-042 对应的制度。",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.2292768733868304
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 1.0563139533867287
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.9994436109312118
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.5138602465799127
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.4952849620455362
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.3280343128463054
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.03200204813108039,
+                  "keywordRank": 3,
+                  "denseRank": 2
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "hybrid-policy:4",
+            "receipt-policy:2"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "cw-042",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.2292768733868304
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.4241220760762854
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.3692542837026178
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.24084941573596141
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "hybrid-policy:4",
+            "hybrid-policy:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "cw-042",
+              "decision": {
+                "method": "exact-code",
+                "label": "编号制度",
+                "code": "cw-042",
+                "scope": "hybrid-policy:3",
+                "scores": []
+              },
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.2292768733868304
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.4241220760762854
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "code-3",
+        "kind": "制度编号",
+        "question": "CL-106",
+        "expected": [
+          "hybrid-policy:5"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "CL-106",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 2.286710533292789
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.3016228995741307
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.29847299870063615
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.23512445473954044
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "hybrid-policy:6",
+            "hybrid-policy:3"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "请查阅编号 CL-106 对应的制度。",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 2.286710533292789
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 1.0563139533867287
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.9994436109312118
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.4157915749142072
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.39368528429374433
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.3836834291352975
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.031746031746031744,
+                  "keywordRank": 3,
+                  "denseRank": 3
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "hybrid-policy:4",
+            "hybrid-policy:6"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "CL-106",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 2.286710533292789
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.3016228995741307
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.29847299870063615
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.23512445473954044
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "hybrid-policy:6",
+            "hybrid-policy:3"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "CL-106",
+              "decision": {
+                "method": "exact-code",
+                "label": "编号制度",
+                "code": "cl-106",
+                "scope": "hybrid-policy:5",
+                "scores": []
+              },
+              "keyword": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 2.286710533292789
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.3016228995741307
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "paraphrase-1",
+        "kind": "同义改写",
+        "question": "财务把申请打回来了，我改好以后怎么再送审？",
+        "expected": [
+          "expense-handbook:2"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "财务把申请打回来了，我改好以后怎么再送审？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.852225302936034
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.7056581262016793
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.6676665620791562
+                }
+              ],
+              "dense": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.6192450762900324
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.4913591547225826
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.4895165243088127
+                }
+              ],
+              "fused": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "expense-handbook:2",
+            "hybrid-policy:3",
+            "expense-handbook:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "报销申请被退回后，修改完如何重新提交？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 14.832463287496187
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 4.3357314087573595
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 2.2303059497719757
+                }
+              ],
+              "dense": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.7660051115682
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.5438455333678154
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.5378500698830888
+                }
+              ],
+              "fused": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.03200204813108039,
+                  "keywordRank": 3,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03200204813108039,
+                  "keywordRank": 2,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "expense-handbook:2",
+            "expense-handbook:1",
+            "hybrid-policy:3"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "财务把申请打回来了，我改好以后怎么再送审？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.852225302936034
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.7056581262016793
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.6676665620791562
+                }
+              ],
+              "dense": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.6192450762900324
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.4913591547225826
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.4895165243088127
+                }
+              ],
+              "fused": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "expense-handbook:2",
+            "hybrid-policy:3",
+            "expense-handbook:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "财务把申请打回来了，我改好以后怎么再送审？",
+              "decision": {
+                "method": "semantic",
+                "label": "报销操作手册",
+                "code": null,
+                "scope": "expense-handbook",
+                "scores": [
+                  {
+                    "id": "expense-handbook",
+                    "similarity": 0.6294199850706009
+                  },
+                  {
+                    "id": "travel-faq",
+                    "similarity": 0.42418538636709424
+                  },
+                  {
+                    "id": "receipt-policy",
+                    "similarity": 0.38151172188211363
+                  }
+                ]
+              },
+              "keyword": [
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.5838444304842142
+                }
+              ],
+              "dense": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.6192450762900324
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.4913591547225826
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 0.4651323080719668
+                }
+              ],
+              "fused": [
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.03252247488101534,
+                  "keywordRank": 1,
+                  "denseRank": 2
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "expense-handbook:1",
+            "expense-handbook:2",
+            "expense-handbook:3"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 0.5
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "paraphrase-2",
+        "kind": "同义改写",
+        "question": "出门办事先领了一笔钱，结束还没花完，那部分该打到哪儿？",
+        "expected": [
+          "travel-faq:1"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "出门办事先领了一笔钱，结束还没花完，那部分该打到哪儿？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "travel-faq:2",
+                  "score": 2.286710533292789
+                }
+              ],
+              "dense": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.6250651750461933
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.5001752148528126
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.49116175456698546
+                }
+              ],
+              "fused": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "travel-faq:1",
+            "travel-faq:2",
+            "hybrid-policy:4"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "差旅预支款有未用完的余额，需要转到哪里？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 10.571296270512553
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 7.520645928101404
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.6730566929262998
+                }
+              ],
+              "dense": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.7878581340428087
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.5738657312284677
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5281710293250992
+                }
+              ],
+              "fused": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.03225806451612903,
+                  "keywordRank": 2,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.015873015873015872,
+                  "keywordRank": 3,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "travel-faq:1",
+            "travel-faq:2",
+            "hybrid-policy:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "出门办事先领了一笔钱，结束还没花完，那部分该打到哪儿？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "travel-faq:2",
+                  "score": 2.286710533292789
+                }
+              ],
+              "dense": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.6250651750461933
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.5001752148528126
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.49116175456698546
+                }
+              ],
+              "fused": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "travel-faq:1",
+            "travel-faq:2",
+            "hybrid-policy:4"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "出门办事先领了一笔钱，结束还没花完，那部分该打到哪儿？",
+              "decision": {
+                "method": "semantic",
+                "label": "差旅预支款问答",
+                "code": null,
+                "scope": "travel-faq",
+                "scores": [
+                  {
+                    "id": "travel-faq",
+                    "similarity": 0.6169493668195412
+                  },
+                  {
+                    "id": "expense-handbook",
+                    "similarity": 0.4068706263293528
+                  },
+                  {
+                    "id": "receipt-policy",
+                    "similarity": 0.34087246341962846
+                  }
+                ]
+              },
+              "keyword": [
+                {
+                  "id": "travel-faq:2",
+                  "score": 2.286710533292789
+                }
+              ],
+              "dense": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.6250651750461933
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.47552751115494046
+                }
+              ],
+              "fused": [
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.03252247488101534,
+                  "keywordRank": 1,
+                  "denseRank": 2
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "travel-faq:2",
+            "travel-faq:1"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 0.5
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "paraphrase-3",
+        "kind": "同义改写",
+        "question": "对方开了票，我找不到转账那张纸，手机上截个图行不行？",
+        "expected": [
+          "receipt-policy:1"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "对方开了票，我找不到转账那张纸，手机上截个图行不行？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 2.1925641709888772
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 1.9659332558579512
+                }
+              ],
+              "dense": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.6248949872269907
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.6049699682518287
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5778769302016131
+                }
+              ],
+              "fused": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "receipt-policy:1",
+            "travel-faq:1",
+            "expense-handbook:2"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "已取得发票但缺少转账凭证，能否提交手机截图？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 7.750124086003508
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 4.3148156501410755
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 3.685734873118017
+                }
+              ],
+              "dense": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.7184047685469604
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.5886393091703824
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5693395697654274
+                }
+              ],
+              "fused": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "receipt-policy:1",
+            "expense-handbook:1",
+            "hybrid-policy:6"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "对方开了票，我找不到转账那张纸，手机上截个图行不行？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 2.1925641709888772
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 1.9659332558579512
+                }
+              ],
+              "dense": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.6248949872269907
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.6049699682518287
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5778769302016131
+                }
+              ],
+              "fused": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "receipt-policy:1",
+            "travel-faq:1",
+            "expense-handbook:2"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "对方开了票，我找不到转账那张纸，手机上截个图行不行？",
+              "decision": {
+                "method": "semantic",
+                "label": "付款凭证指引",
+                "code": null,
+                "scope": "receipt-policy",
+                "scores": [
+                  {
+                    "id": "receipt-policy",
+                    "similarity": 0.6003640392035541
+                  },
+                  {
+                    "id": "expense-handbook",
+                    "similarity": 0.37517123703149907
+                  },
+                  {
+                    "id": "travel-faq",
+                    "similarity": 0.3451093801502992
+                  }
+                ]
+              },
+              "keyword": [],
+              "dense": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.6248949872269907
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.47449411201389086
+                }
+              ],
+              "fused": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "receipt-policy:1",
+            "receipt-policy:2"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "mixed-1",
+        "kind": "混合问法",
+        "question": "BX-017 的原件寄出前写什么？出门先领的钱剩下没花完又要打到哪儿？",
+        "expected": [
+          "hybrid-policy:1",
+          "travel-faq:1"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "BX-017 的原件寄出前写什么？出门先领的钱剩下没花完又要打到哪儿？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 4.833089667046769
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 2.421438857791396
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.709090194485948
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.6262761930118835
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.5127649348586849
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.03225806451612903,
+                  "keywordRank": 2,
+                  "denseRank": 2
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "hybrid-policy:2",
+            "travel-faq:1"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "BX-017 要求在邮寄原件前填写什么信息？差旅预支款余额应该转到哪里？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 10.571296270512553
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 8.404452118310004
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 7.520645928101404
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.7637955705718361
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.7016834932639123
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.6719462037253289
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03252247488101534,
+                  "keywordRank": 2,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.032266458495966696,
+                  "keywordRank": 1,
+                  "denseRank": 3
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "travel-faq:1",
+            "hybrid-policy:2"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "BX-017 的原件寄出前写什么？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 4.833089667046769
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 2.421438857791396
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.6873723411752763
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5917858254005716
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.42724243515657007
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.03225806451612903,
+                  "keywordRank": 2,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            },
+            {
+              "input": "出门先领的钱剩下没花完又要打到哪儿？",
+              "decision": null,
+              "keyword": [],
+              "dense": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.5885683591220675
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.4402560387960881
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.4308044452174905
+                }
+              ],
+              "fused": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "travel-faq:1",
+            "hybrid-policy:2"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "BX-017 的原件寄出前写什么？",
+              "decision": {
+                "method": "exact-code",
+                "label": "编号制度",
+                "code": "bx-017",
+                "scope": "hybrid-policy:1",
+                "scores": []
+              },
+              "keyword": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 4.833089667046769
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.6873723411752763
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                }
+              ]
+            },
+            {
+              "input": "出门先领的钱剩下没花完又要打到哪儿？",
+              "decision": {
+                "method": "semantic",
+                "label": "差旅预支款问答",
+                "code": null,
+                "scope": "travel-faq",
+                "scores": [
+                  {
+                    "id": "travel-faq",
+                    "similarity": 0.5827066861307933
+                  },
+                  {
+                    "id": "expense-handbook",
+                    "similarity": 0.36348308203180063
+                  },
+                  {
+                    "id": "receipt-policy",
+                    "similarity": 0.2858980537110785
+                  }
+                ]
+              },
+              "keyword": [],
+              "dense": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.5885683591220675
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.4402560387960881
+                }
+              ],
+              "fused": [
+                {
+                  "id": "travel-faq:1",
+                  "score": 0.01639344262295082,
+                  "keywordRank": null,
+                  "denseRank": 1
+                },
+                {
+                  "id": "travel-faq:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:1",
+            "travel-faq:1",
+            "travel-faq:2"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "mixed-2",
+        "kind": "混合问法",
+        "question": "CW-042 说金额对不上要补什么？如果我的申请已经被打回来，改完了在哪里再送审？",
+        "expected": [
+          "hybrid-policy:3",
+          "expense-handbook:2"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "CW-042 说金额对不上要补什么？如果我的申请已经被打回来，改完了在哪里再送审？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 6.377717268911944
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.368055967283442
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 1.6637228072625434
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.7408275824590653
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.6351459148683638
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.6155492314528235
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "hybrid-policy:1",
+            "hybrid-policy:4"
+          ],
+          "metric": {
+            "found": 1,
+            "recall": 0.5,
+            "reciprocalRank": 1.0
+          },
+          "missing": [
+            "expense-handbook:2"
+          ]
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "CW-042 中金额不一致时需要补交什么材料？报销申请退回并修改后应该在哪里重新提交？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 17.401279297829795
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 14.832463287496187
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 5.116012388351754
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.7356549206382013
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.6779056343874699
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.6333203536730689
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.03225806451612903,
+                  "keywordRank": 2,
+                  "denseRank": 2
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.015873015873015872,
+                  "keywordRank": 3,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "expense-handbook:2",
+            "hybrid-policy:2"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "CW-042 说金额对不上要补什么？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 4.148440395525114
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 2.368055967283442
+                },
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 1.1619715284232357
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.7578471673356546
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.627113309083975
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.510267562739527
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            },
+            {
+              "input": "如果我的申请已经被打回来，改完了在哪里再送审？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 2.2292768733868304
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 1.6637228072625434
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 1.51632160694724
+                }
+              ],
+              "dense": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.5673789278390793
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.5221949796765581
+                },
+                {
+                  "id": "hybrid-policy:1",
+                  "score": 0.4808195193535147
+                }
+              ],
+              "fused": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.032266458495966696,
+                  "keywordRank": 3,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.01639344262295082,
+                  "keywordRank": 1,
+                  "denseRank": null
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "expense-handbook:2",
+            "hybrid-policy:1"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "CW-042 说金额对不上要补什么？",
+              "decision": {
+                "method": "exact-code",
+                "label": "编号制度",
+                "code": "cw-042",
+                "scope": "hybrid-policy:3",
+                "scores": []
+              },
+              "keyword": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 4.148440395525114
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.7578471673356546
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:3",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                }
+              ]
+            },
+            {
+              "input": "如果我的申请已经被打回来，改完了在哪里再送审？",
+              "decision": {
+                "method": "semantic",
+                "label": "报销操作手册",
+                "code": null,
+                "scope": "expense-handbook",
+                "scores": [
+                  {
+                    "id": "expense-handbook",
+                    "similarity": 0.5959932154258123
+                  },
+                  {
+                    "id": "travel-faq",
+                    "similarity": 0.41637275137322766
+                  },
+                  {
+                    "id": "receipt-policy",
+                    "similarity": 0.3170625715085207
+                  }
+                ]
+              },
+              "keyword": [
+                {
+                  "id": "expense-handbook:3",
+                  "score": 1.6637228072625434
+                },
+                {
+                  "id": "expense-handbook:2",
+                  "score": 1.51632160694724
+                }
+              ],
+              "dense": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.5673789278390793
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 0.47628073914454944
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.3937922188303803
+                }
+              ],
+              "fused": [
+                {
+                  "id": "expense-handbook:2",
+                  "score": 0.03252247488101534,
+                  "keywordRank": 2,
+                  "denseRank": 1
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 0.03252247488101534,
+                  "keywordRank": 1,
+                  "denseRank": 2
+                },
+                {
+                  "id": "expense-handbook:1",
+                  "score": 0.015873015873015872,
+                  "keywordRank": null,
+                  "denseRank": 3
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:3",
+            "expense-handbook:2",
+            "expense-handbook:3"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    },
+    {
+      "example": {
+        "id": "mixed-3",
+        "kind": "混合问法",
+        "question": "CL-106 要登记什么？我手头已有电子发票，刷卡的记录找不到纸本，手机截图可以顶上吗？",
+        "expected": [
+          "hybrid-policy:5",
+          "receipt-policy:1"
+        ]
+      },
+      "strategies": [
+        {
+          "id": "original",
+          "steps": [
+            {
+              "input": "CL-106 要登记什么？我手头已有电子发票，刷卡的记录找不到纸本，手机截图可以顶上吗？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 11.13532266374085
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 6.362027361788424
+                },
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 6.113221036385326
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.6723675613419776
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.6435911767312261
+                },
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.5746933242450121
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.032266458495966696,
+                  "keywordRank": 3,
+                  "denseRank": 1
+                },
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.032266458495966696,
+                  "keywordRank": 1,
+                  "denseRank": 3
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "receipt-policy:1",
+            "hybrid-policy:6"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "rewrite",
+          "steps": [
+            {
+              "input": "CL-106 规定要登记哪些内容？已有电子发票但缺纸质刷卡凭证，能否使用手机截图？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 10.688082121855237
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 6.362027361788424
+                },
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 6.279883104774564
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.645683553473656
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.6173631706222418
+                },
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.5735160291847139
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.032266458495966696,
+                  "keywordRank": 3,
+                  "denseRank": 1
+                },
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.032266458495966696,
+                  "keywordRank": 1,
+                  "denseRank": 3
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "receipt-policy:1",
+            "hybrid-policy:6"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "split",
+          "steps": [
+            {
+              "input": "CL-106 要登记什么？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 4.6939584300362185
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 1.7790144743683214
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.5087493105494189
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.43202972950404905
+                },
+                {
+                  "id": "hybrid-policy:4",
+                  "score": 0.3699238016484756
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                }
+              ]
+            },
+            {
+              "input": "我手头已有电子发票，刷卡的记录找不到纸本，手机截图可以顶上吗？",
+              "decision": null,
+              "keyword": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 11.13532266374085
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 6.362027361788424
+                },
+                {
+                  "id": "expense-handbook:3",
+                  "score": 2.677564737090665
+                }
+              ],
+              "dense": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.6637658971072203
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.5935655622015692
+                },
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.5599242565740723
+                }
+              ],
+              "fused": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "hybrid-policy:6",
+                  "score": 0.016129032258064516,
+                  "keywordRank": null,
+                  "denseRank": 2
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.016129032258064516,
+                  "keywordRank": 2,
+                  "denseRank": null
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "receipt-policy:1",
+            "hybrid-policy:2"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        },
+        {
+          "id": "route",
+          "steps": [
+            {
+              "input": "CL-106 要登记什么？",
+              "decision": {
+                "method": "exact-code",
+                "label": "编号制度",
+                "code": "cl-106",
+                "scope": "hybrid-policy:5",
+                "scores": []
+              },
+              "keyword": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 4.6939584300362185
+                }
+              ],
+              "dense": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.5087493105494189
+                }
+              ],
+              "fused": [
+                {
+                  "id": "hybrid-policy:5",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                }
+              ]
+            },
+            {
+              "input": "我手头已有电子发票，刷卡的记录找不到纸本，手机截图可以顶上吗？",
+              "decision": {
+                "method": "semantic",
+                "label": "付款凭证指引",
+                "code": null,
+                "scope": "receipt-policy",
+                "scores": [
+                  {
+                    "id": "receipt-policy",
+                    "similarity": 0.7302297906326375
+                  },
+                  {
+                    "id": "expense-handbook",
+                    "similarity": 0.35199714942419846
+                  },
+                  {
+                    "id": "travel-faq",
+                    "similarity": 0.31726833512971053
+                  }
+                ]
+              },
+              "keyword": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 11.13532266374085
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 6.362027361788424
+                }
+              ],
+              "dense": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.6637658971072203
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.5437188622648673
+                }
+              ],
+              "fused": [
+                {
+                  "id": "receipt-policy:1",
+                  "score": 0.03278688524590164,
+                  "keywordRank": 1,
+                  "denseRank": 1
+                },
+                {
+                  "id": "receipt-policy:2",
+                  "score": 0.03225806451612903,
+                  "keywordRank": 2,
+                  "denseRank": 2
+                }
+              ]
+            }
+          ],
+          "ranked": [
+            "hybrid-policy:5",
+            "receipt-policy:1",
+            "receipt-policy:2"
+          ],
+          "metric": {
+            "found": 2,
+            "recall": 1.0,
+            "reciprocalRank": 1.0
+          },
+          "missing": []
+        }
+      ]
+    }
+  ]
+}

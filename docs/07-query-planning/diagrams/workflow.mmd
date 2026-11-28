@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Plan as 查询实验
+  participant Model as Ollama 嵌入
+  participant Search as BM25 + 余弦 + RRF
+  Reader->>Plan: 打开九题对照
+  Plan->>Model: 对文档、各版本查询和意图描述求向量
+  Model-->>Plan: 返回 1024 维向量
+  alt 原始或同义改写
+    Plan->>Search: 整句检索全库
+  else 子问拆分
+    Plan->>Search: 各子问分别检索全库
+  else 拆分后路由
+    Plan->>Plan: 完整编号精确匹配或比较意图向量
+    Plan->>Search: 按范围检索，候选不足时保留实际条数
+  end
+  Search-->>Plan: 每路排序与片段 ID
+  Plan->>Plan: 多个结果列表轮流取条目，去重后限前三
+  Plan-->>Reader: 显示路由得分、结果排序和证据覆盖
