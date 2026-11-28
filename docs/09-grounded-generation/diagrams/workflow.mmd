@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Lab as GenerationLab
+  participant Source as 报销资料
+  participant Model as Ollama
+  participant Check as GroundedAnswer
+  Reader->>Lab: 打开生成实验
+  Lab->>Source: 按固定 ID 加载原文及页码或锚点
+  loop 每道问题使用同一份输入
+    Lab->>Model: 普通提示词 + 问题和资料
+    Model-->>Lab: 纯文本，用于对照
+    Lab->>Model: 结构化提示词 + 同一输入
+    Model-->>Lab: 状态、事项、来源 ID、引文
+    Lab->>Check: 草稿、原文和人工核对规则
+    Check->>Check: 核对来源、整句和事项，计算各事项的不同取值
+    alt 证据一致
+      Check-->>Lab: 可核实原句和原文链接
+    else 同一事项有冲突
+      Check-->>Lab: 并列列出双方原句，提示确认适用条款
+    else 资料不足
+      Check-->>Lab: 说明无法确认，保留已证实的部分
+    end
+  end
+  Lab-->>Reader: 最终回答、逐条检查和原始输出

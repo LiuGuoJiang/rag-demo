@@ -35,12 +35,16 @@ final class SampleLibrary {
   }
 
   static List<Section> readHybridPolicies() throws IOException {
-    String url = "/samples/hybrid-policy.html";
+    return readHtmlSample("hybrid-policy");
+  }
+
+  static List<Section> readHtmlSample(String id) throws IOException {
+    String url = "/samples/" + id + ".html";
     Element main = Jsoup.parse(readResource("static" + url)).selectFirst("main");
     if (main == null) {
-      throw new IOException("混合检索示例 HTML 缺少 main 元素");
+      throw new IOException(id + " 缺少 main 元素");
     }
-    return readHeadings("hybrid-policy", "HTML", url, main);
+    return readHeadings(id, "HTML", url, main);
   }
 
   static List<Section> readHandbook() throws IOException {

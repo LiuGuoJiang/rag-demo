@@ -23,9 +23,7 @@ final class HybridSearch {
     this.model = model;
     List<SampleLibrary.Section> sections = new ArrayList<>(SampleLibrary.readAll());
     sections.addAll(SampleLibrary.readHybridPolicies());
-    passages = sections.stream().map(section -> new Passage(
-        section.documentId() + ":" + section.sectionNumber(), section.format(), section.title(),
-        section.content(), section.sourceUrl())).toList();
+    passages = sections.stream().map(Passage::from).toList();
     var texts = sections.stream().map(SampleLibrary.Section::passage).toList();
     keywords = new Bm25(texts);
     vectors = embed(texts);
@@ -63,6 +61,11 @@ final class HybridSearch {
     return new Ranking(terms, keyword, dense, HybridRanking.fuse(keyword, dense));
   }
 
-  record Passage(String id, String format, String title, String content, String url) {}
+  record Passage(String id, String format, String title, String content, String url) {
+    static Passage from(SampleLibrary.Section section) {
+      return new Passage(section.documentId() + ":" + section.sectionNumber(), section.format(),
+          section.title(), section.content(), section.sourceUrl());
+    }
+  }
   record Ranking(List<String> terms, List<Hit> keyword, List<Hit> dense, List<FusedHit> fused) {}
 }

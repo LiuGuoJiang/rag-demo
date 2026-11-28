@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>生成、引用与无答案处理 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/generation-lab.css">
+  <script type="module" src="/generation-lab.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.9.0/docs/09-grounded-generation/README.md">第 9 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>生成、引用与无答案处理</h1>
+      <p id="lab-status" role="status">正在运行三组本地问答，首次访问需要等待。</p>
+      <noscript>启用 JavaScript 可查看实验结果。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-label="报销问答">
+        <label for="scenario">实验场景</label>
+        <select id="scenario"></select>
+        <p class="question" id="question"></p>
+        <div id="published" class="published" aria-labelledby="published-heading">
+          <h2 id="published-heading">最终回答<span id="result-status"></span></h2>
+          <p id="result-intro"></p>
+          <ul id="answer-lines" class="answer-lines"></ul>
+        </div>
+      </section>
+      <div class="audit-grid">
+        <section class="lab-panel" aria-labelledby="checks-heading">
+          <h2 id="checks-heading">逐条核对模型引用</h2>
+          <p id="draft-status" class="note"></p>
+          <ul id="checks" class="audit-list"></ul>
+        </section>
+        <section class="lab-panel" aria-labelledby="context-heading">
+          <h2 id="context-heading">送给模型的资料</h2>
+          <ul id="context" class="audit-list"></ul>
+        </section>
+      </div>
+      <details class="lab-panel model-details">
+        <summary>查看同题的两份模型原始输出</summary>
+        <div class="audit-grid outputs">
+          <div><h2>普通提示词</h2><pre id="plain-output"></pre></div>
+          <div><h2>结构化提示词</h2><pre id="structured-output"></pre></div>
+        </div>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
