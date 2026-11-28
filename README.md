@@ -1,0 +1,42 @@
+# RAG 知识库工程
+
+用 Java 和 Spring AI 做一套可以在本机复现的报销制度知识库。项目随专栏逐讲迭代，每讲链接对应的 Git 版本、完整源码、原创示例、UML 和实操截图。
+
+| 版本 | 已交付内容 |
+| --- | --- |
+| `v0.1.0` | 三页 PDF 入库、向量问答、页码引用和本地演示界面。阅读[第一讲](docs/01-pdf-rag/README.md) |
+
+[专栏路线](docs/README.md)沿用同一案例，依次讲切分、混合检索与重排、评测及工程化。当前版本的功能和限制见 [CHANGELOG](CHANGELOG.md)。
+
+## 本地启动
+
+需要 Docker 和 Compose、`curl`、`bash` 及 SHA-256 校验工具 `shasum`。Docker 提供 JDK 21、Maven、PostgreSQL 与 Ollama。第一次准备模型需下载约 1.76 GB，并占用额外空间用于本地缓存和模型卷。
+
+```bash
+git clone --branch v0.1.0 https://github.com/LiuGuoJiang/rag-demo.git
+cd rag-demo
+docker compose up -d db ollama
+bash scripts/setup-models.sh
+docker compose up -d --build app
+```
+
+打开 [本地演示](http://127.0.0.1:18474/)，点「导入示例手册」，再点「查询」。默认问题是「报销单被退回后怎么重新提交？」。点回答下方的出处，可在支持页码定位的 PDF 查看器跳到第 2 页。
+
+如端口已被占用，在最后一条启动命令前设置 `RAG_DEMO_PORT`。应用绑定本机回环地址，数据库和 Ollama 使用 Compose 内部网络。关停使用 `docker compose down`，数据库和模型卷保留以便再次启动。
+
+## 验证
+
+- `mvn verify` 验证编译和 PDF 文本提取。GitHub CI 另接入临时 pgvector 数据库，执行 HTTP、重复导入及查询测试，模型输入输出由测试替身提供。
+- 完整环境启动后，用 Python 3 运行 `python3 scripts/verify.py` 验证真实嵌入、检索、模型生成和 PDF 响应。调整端口时传入 `--base-url`。留存的实跑结果在[第一讲验证记录](docs/01-pdf-rag/evidence/live-smoke.json)。
+- 打开 PDF 引用是否定位到指定页，在浏览器中核验。第一讲包含这一操作的界面截图。
+
+## 目录
+
+| 位置 | 用途 |
+| --- | --- |
+| [src/main](src/main) | Java 应用、内置演示页面、示例 PDF |
+| [src/test](src/test) | PDF 单元测试和 HTTP / pgvector 集成测试 |
+| [docs/01-pdf-rag](docs/01-pdf-rag) | 讲义、Mermaid UML 源文件、截图和验证记录 |
+| [scripts](scripts) | 模型准备、样本生成和本地实跑检查 |
+
+改进建议或复现问题可以通过 [GitHub Issues](https://github.com/LiuGuoJiang/rag-demo/issues) 提交。项目采用 [Apache-2.0](LICENSE)，第三方素材见[说明](THIRD_PARTY_NOTICES.md)。

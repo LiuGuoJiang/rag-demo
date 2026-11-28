@@ -1,0 +1,36 @@
+name: rag-demo
+services:
+  app:
+    build: .
+    environment:
+      SPRING_DATASOURCE_PASSWORD: ${RAG_DB_PASSWORD:-rag-demo-local}
+    ports:
+      - "127.0.0.1:${RAG_DEMO_PORT:-18474}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+  db:
+    image: pgvector/pgvector:pg18@sha256:38681dc6eaf55308e2a4c6de392d131652dcfac70e1263e35cd9b5ea3fe39782
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_DB: rag
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:-rag-demo-local}
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U rag -d rag"]
+      interval: 2s
+      timeout: 2s
+      retries: 25
+    volumes:
+      - database:/var/lib/postgresql
+  ollama:
+    image: ollama/ollama:0.40.16
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - models:/root/.ollama
+volumes:
+  database:
+  models:

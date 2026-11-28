@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <script type="module" src="/pilot.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner"><strong>报销制度知识库</strong><a href="https://github.com/LiuGuoJiang/rag-demo/tree/v0.1.0/docs/01-pdf-rag">课程样稿</a></div></header>
+  <main class="shell">
+    <section class="intro">
+      <h1>查报销制度</h1>
+      <p>导入示例手册，提问后沿着引用回到 PDF 原页。</p>
+    </section>
+    <div class="workspace">
+      <aside class="library" aria-labelledby="library-title">
+        <h2 id="library-title">资料库</h2>
+        <a class="document" href="/expense-handbook.pdf" target="_blank" rel="noopener">报销操作手册.pdf <span>打开原文</span></a>
+        <button id="import" class="quiet" type="button">导入示例手册</button>
+        <p class="note" id="index-status" role="status">正在检查索引</p>
+        <ol id="pages"></ol>
+      </aside>
+      <section class="question-pane" aria-labelledby="question-title">
+        <h2 id="question-title">向手册提问</h2>
+        <form id="ask">
+          <label for="question">你的问题</label>
+          <div class="input-line">
+            <input id="question" name="question" maxlength="200" required value="报销单被退回后怎么重新提交？">
+            <button id="submit" type="submit">查询</button>
+          </div>
+          <p class="note" id="query-status" role="status"></p>
+        </form>
+        <div id="result" hidden>
+          <section class="answer" aria-labelledby="answer-title">
+            <h2 id="answer-title">手册回答</h2>
+            <p id="answer"></p>
+            <a id="source" class="source" target="_blank" rel="noopener"></a>
+          </section>
+          <section aria-labelledby="hits-title">
+            <div class="hit-heading"><h2 id="hits-title">向量检索结果</h2><p class="note">余弦相似度</p></div>
+            <ol id="hits"></ol>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant App as Spring Boot
+  participant PDF as PDFBox
+  participant Ollama as Ollama 嵌入模型
+  participant DB as PostgreSQL / pgvector
+  Reader->>App: POST /api/index
+  App->>PDF: 逐页读取示例手册
+  PDF-->>App: 标题、正文、PDF 页码
+  App->>Ollama: 批量计算页面向量
+  Ollama-->>App: 每页一个 1024 维向量
+  App->>DB: 按页码写入或更新片段
+  DB-->>App: 返回片段列表
+  App-->>Reader: 显示三个索引片段

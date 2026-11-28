@@ -1,0 +1,22 @@
+{
+  "theme": "base",
+  "fontFamily": "PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+  "themeVariables": {
+    "background": "#ffffff",
+    "primaryColor": "#edf4ff",
+    "primaryTextColor": "#142c47",
+    "primaryBorderColor": "#9bb9dc",
+    "lineColor": "#4f6885",
+    "actorBkg": "#edf4ff",
+    "actorBorder": "#9bb9dc",
+    "actorTextColor": "#142c47",
+    "signalColor": "#45688d"
+  },
+  "sequence": {
+    "diagramMarginX": 26,
+    "diagramMarginY": 18,
+    "actorMargin": 36,
+    "messageMargin": 30,
+    "mirrorActors": false
+  }
+}

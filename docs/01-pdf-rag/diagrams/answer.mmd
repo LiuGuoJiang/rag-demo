@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant App as Spring Boot
+  participant Ollama as Ollama
+  participant DB as PostgreSQL / pgvector
+  Reader->>App: POST /api/ask
+  App->>Ollama: 计算问题向量
+  Ollama-->>App: 返回 1024 维向量
+  App->>DB: 按余弦距离取前两条
+  DB-->>App: 返回候选及 PDF 页码
+  App->>Ollama: 用第一条片段生成回答
+  Ollama-->>App: 返回回答文本
+  App-->>Reader: 返回回答与候选页码
+  Reader->>App: GET /expense-handbook.pdf
+  App-->>Reader: 返回 PDF
+  Note right of Reader: 浏览器按链接定位到第 2 页
