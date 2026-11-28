@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>向量库与索引实验 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/vector-index.css">
+  <script type="module" src="/vector-index.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.5.0/docs/05-vector-index/README.md">第 5 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>向量库与索引权衡</h1>
+      <p id="lab-status" role="status">正在嵌入样本、构建临时索引并跑查询。首次运行需要等待。</p>
+      <noscript>启用 JavaScript 可查看本机实跑结果。</noscript>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel" aria-labelledby="compare">
+        <h2 id="compare">同一批向量的检索对照</h2>
+        <p class="note" id="environment"></p>
+        <div class="lab-controls index-controls">
+          <div><label for="scope">归档筛选</label><select id="scope"></select></div>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="索引性能对照表">
+          <table class="index-table">
+            <thead><tr><th scope="col">检索路径</th><th scope="col">Recall@10</th><th scope="col">不足 10 条</th><th scope="col">P50（ms）</th><th scope="col">P95（ms）</th></tr></thead>
+            <tbody id="comparison"></tbody>
+          </table>
+        </div>
+        <p class="note">召回率以同一筛选下的精确前 10 条为基准。延迟取 PostgreSQL 执行时间。</p>
+      </section>
+      <section class="lab-panel" aria-labelledby="detail-heading">
+        <h2 id="detail-heading">查看候选与执行计划</h2>
+        <div class="lab-controls">
+          <div><label for="profile">检索路径</label><select id="profile"></select></div>
+          <div><label for="query">问题</label><select id="query"></select></div>
+        </div>
+        <p id="match-summary" class="note" role="status"></p>
+        <div class="chunk-grid index-results">
+          <div class="chunk"><strong>该路径返回的行 ID</strong><p id="actual" class="row-ids"></p></div>
+          <div class="chunk"><strong>精确前 10 条的行 ID</strong><p id="expected" class="row-ids"></p></div>
+        </div>
+        <details>
+          <summary>查看本路径首题的执行计划</summary>
+          <p class="note">向量数值已折叠，完整计划见讲义中的实跑记录。</p>
+          <pre id="plan" tabindex="0"></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

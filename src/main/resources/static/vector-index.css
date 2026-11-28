@@ -1,0 +1,8 @@
+#experiment { grid-template-columns: minmax(0, 1fr); }
+.index-controls { grid-template-columns: minmax(0, 22rem); margin: 7px 0 9px; }
+.index-table { font-variant-numeric: tabular-nums; }
+.index-table th, .index-table td { padding: 7px 8px; }
+.index-table th[scope="row"] { font-weight: 550; }
+.index-results { margin-top: 8px; }
+.row-ids { font: .83rem/1.7 ui-monospace, monospace; overflow-wrap: anywhere; }
+#plan { max-height: 18rem; overflow: auto; margin: 8px 0 0; padding: 9px; background: var(--tint); font-size: .76rem; }

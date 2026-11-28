@@ -1,0 +1,17 @@
+sequenceDiagram
+  actor Reader as 学习者
+  participant Bench as 索引对照实验
+  participant Model as Ollama
+  participant DB as pgvector 临时表
+  Reader->>Bench: 打开索引实验
+  Bench->>Model: 嵌入七个报销制度原始片段和六个问题
+  Model-->>Bench: 1024 维向量
+  Bench->>DB: 写入种子与扰动向量，建立 HNSW
+  loop 每个归档筛选
+    Bench->>DB: 精确顺扫得到前 10 条
+    Bench->>DB: 用各 HNSW 参数执行同样的查询
+    DB-->>Bench: 行 ID、执行计划、P50 和 P95 的原始计时
+  end
+  Bench->>DB: 加建 B-tree，测过滤后精确排序
+  Bench->>Bench: 按相同筛选计算 Recall@10
+  Bench-->>Reader: 对照延迟、漏召回和结果不足
