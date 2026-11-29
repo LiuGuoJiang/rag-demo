@@ -1,0 +1,45 @@
+[
+  {
+    "id": "approval-chain",
+    "question": "CW-042 金额对不上要补什么？被退回后改完怎么再送审，之后在哪看审批走到哪一步？",
+    "facts": [
+      {"label": "补交材料", "sourceId": "hybrid-policy:3", "url": "/samples/hybrid-policy.html#cw-042", "span": "补银行交易明细"},
+      {"label": "重新提交的位置", "sourceId": "expense-handbook:2", "url": "/expense-handbook.pdf#page=2", "span": "在原单底部点击「重新提交」"},
+      {"label": "审批进度入口", "sourceId": "expense-handbook:3", "url": "/expense-handbook.pdf#page=3", "span": "进入「我的报销」，选择单据查看当前审批节点"}
+    ]
+  },
+  {
+    "id": "travel-chain",
+    "question": "差旅预支款核销后有余额，钱要退到哪里？这趟的核销材料最晚哪天交？手头只有电子发票又缺付款凭证时，能补什么截图？",
+    "facts": [
+      {"label": "余额退回账户", "sourceId": "travel-faq:1", "url": "/samples/travel-faq.html#return-balance", "span": "把多余预支款转回公司财务账户"},
+      {"label": "核销材料期限", "sourceId": "travel-faq:2", "url": "/samples/travel-faq.html#settlement-date", "span": "在五个工作日内提交差旅预支款核销材料"},
+      {"label": "付款凭证补充", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "可以上传可核对的支付记录截图作为付款凭证"}
+    ]
+  },
+  {
+    "id": "first-expense",
+    "question": "第一次提交报销去哪里新建单据？电子发票文件怎么命名？只有发票没有付款凭证又能补什么？",
+    "facts": [
+      {"label": "新建入口", "sourceId": "expense-handbook:1", "url": "/expense-handbook.pdf#page=1", "span": "进入财务工作台，选择「新建报销单」"},
+      {"label": "电子发票文件命名", "sourceId": "receipt-policy:2", "url": "/sources/receipt-policy#section-2", "span": "按「报销单编号-发票序号」命名"},
+      {"label": "付款凭证补充", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "可以上传可核对的支付记录截图作为付款凭证"}
+    ]
+  },
+  {
+    "id": "independent",
+    "question": "CW-042 金额对不上要补什么？另外，只有电子发票，找不到付款凭证时可以用什么补上？",
+    "facts": [
+      {"label": "金额不符需补交材料", "sourceId": "hybrid-policy:3", "url": "/samples/hybrid-policy.html#cw-042", "span": "补银行交易明细"},
+      {"label": "付款凭证补充", "sourceId": "receipt-policy:1", "url": "/sources/receipt-policy#section-1", "span": "可以上传可核对的支付记录截图作为付款凭证"}
+    ]
+  },
+  {
+    "id": "disconnected",
+    "question": "BX-017 的补寄包裹外面要写什么？另外，CL-106 说票据丢失时要登记什么？",
+    "facts": [
+      {"label": "包裹外部标注", "sourceId": "hybrid-policy:1", "url": "/samples/hybrid-policy.html#bx-017", "span": "包裹外包装标注报销单号"},
+      {"label": "票据遗失登记内容", "sourceId": "hybrid-policy:5", "url": "/samples/hybrid-policy.html#cl-106", "span": "票据开具日期、金额和遗失原因"}
+    ]
+  }
+]

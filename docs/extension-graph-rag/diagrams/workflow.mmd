@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor Reader as 读者
+  participant Audit as Python 评分脚本
+  participant Lab as Java 实验接口
+  participant Graph as ClauseGraph
+  participant Model as Ollama
+  Reader->>Audit: 运行对照实验
+  Audit->>Lab: 提交一条报销问题
+  Lab->>Model: 将问题嵌入为向量
+  Lab->>Lab: 对同一批原文片段做余弦排序
+  Lab->>Graph: 从向量第 1 名沿有向边广度优先扩展
+  Graph-->>Lab: 最多 2 跳，最多 3 个候选和各自路径
+  loop 向量前三与图查询各生成一次
+    Lab->>Model: 同一问题、同一提示词、各自三条正文
+    Model-->>Lab: 带段内编号和引文的原始 JSON
+  end
+  Lab-->>Audit: 候选、关系路径和两份原始输出
+  Audit->>Audit: 映射段内编号、核对引文和出处、统计覆盖
+  Audit-->>Reader: 逐题结果、运行记录和可复核引用

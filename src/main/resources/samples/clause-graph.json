@@ -1,0 +1,51 @@
+[
+  {
+    "from": "hybrid-policy:3",
+    "to": "expense-handbook:2",
+    "relation": "退回原单后续操作",
+    "fromQuote": "财务核对后退回原单，申请人按反馈修正金额。",
+    "toQuote": "检查修改后的内容，在原单底部点击「重新提交」。"
+  },
+  {
+    "from": "expense-handbook:2",
+    "to": "expense-handbook:3",
+    "relation": "提交后联读审批进度",
+    "fromQuote": "检查修改后的内容，在原单底部点击「重新提交」。",
+    "toQuote": "进入「我的报销」，选择单据查看当前审批节点。"
+  },
+  {
+    "from": "travel-faq:1",
+    "to": "travel-faq:2",
+    "relation": "回查核销期限",
+    "fromQuote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。",
+    "toQuote": "出差结束后，在五个工作日内提交差旅预支款核销材料。"
+  },
+  {
+    "from": "travel-faq:2",
+    "to": "travel-faq:1",
+    "relation": "联读核销后余额处理",
+    "fromQuote": "出差结束后，在五个工作日内提交差旅预支款核销材料。",
+    "toQuote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。"
+  },
+  {
+    "from": "travel-faq:2",
+    "to": "receipt-policy:1",
+    "relation": "联读缺付款凭证时的说明",
+    "fromQuote": "核销材料包括差旅行程、支出凭证和原预支单编号。",
+    "toQuote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。"
+  },
+  {
+    "from": "expense-handbook:1",
+    "to": "receipt-policy:2",
+    "relation": "联读发票附件命名",
+    "fromQuote": "上传发票和付款凭证，核对金额后提交审批。",
+    "toQuote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。"
+  },
+  {
+    "from": "receipt-policy:2",
+    "to": "receipt-policy:1",
+    "relation": "联读付款凭证",
+    "fromQuote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。",
+    "toQuote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。"
+  }
+]

@@ -1,0 +1,17 @@
+flowchart LR
+  CW["CW-042<br/>补银行交易明细"] -->|退回原单后续操作| R["手册第 2 页<br/>原单重新提交"]
+  R -->|提交后联读审批进度| P["手册第 3 页<br/>查看审批节点"]
+
+  B["差旅问答第 1 节<br/>归还多余预支款"] -->|回查核销期限| T["差旅问答第 2 节<br/>核销期限"]
+  T -->|联读核销后余额处理| B
+  T -->|联读缺付款凭证时的说明| C["凭证指引第 1 节<br/>缺付款凭证"]
+
+  F["手册第 1 页<br/>新建报销单"] -->|联读发票附件命名| N["凭证指引第 2 节<br/>发票文件命名"]
+  N -->|联读付款凭证| C
+
+  classDef approval fill:#eef4ff,stroke:#6e91b9,color:#162d49
+  classDef travel fill:#f0f6f2,stroke:#6a9987,color:#162d49
+  classDef receipt fill:#fff7e8,stroke:#b68b47,color:#162d49
+  class CW,R,P approval
+  class B,T travel
+  class F,N,C receipt

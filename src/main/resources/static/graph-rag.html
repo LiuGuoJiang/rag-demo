@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph RAG · 报销条款关系</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/graph-rag.css">
+  <script type="module" src="/graph-rag.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.13.0/docs/extension-graph-rag/README.md">Graph RAG 讲义</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>用条款关系查找证据</h1>
+      <p>对照向量前三条与两跳图查询，追踪候选和引用分别来自哪里。</p>
+    </div>
+    <div class="report-links">
+      <p id="status" class="note" role="status">正在读取实跑结果。</p>
+      <a href="/samples/graph-rag-evidence.json" download>下载实跑 JSON</a>
+    </div>
+    <div id="experiment" hidden>
+      <section class="lab-panel case-panel" aria-label="问题与标注">
+        <label for="sample">对照问题</label>
+        <select id="sample"></select>
+        <h2>人工标注的待核对事项</h2>
+        <ul id="gold" class="gold"></ul>
+      </section>
+      <div id="routes" class="routes"></div>
+    </div>
+  </main>
+</body>
+</html>

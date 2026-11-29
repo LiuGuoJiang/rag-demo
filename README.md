@@ -4,6 +4,7 @@
 
 | 版本 | 已交付内容 |
 | --- | --- |
+| `v0.13.0` | [Graph RAG 拓展篇](docs/extension-graph-rag/README.md)，用有向条款图与普通向量检索对照五道跨条款问题。 |
 | `v0.12.0` | [第 12 讲](docs/12-deployment-troubleshooting/README.md)，从干净的 Compose 环境启动，通过请求日志定位并修复生成故障。 |
 | `v0.11.0` | [第 11 讲](docs/11-document-updates-access/README.md)，实测增量更新、文档撤回和按身份检索。 |
 | `v0.10.0` | [第 10 讲](docs/10-evaluation-baseline/README.md)，对照三种检索方案的召回、排名、引用和延迟。 |
@@ -24,7 +25,7 @@
 需要 Docker 和 Compose、`curl`、`bash` 及 SHA-256 校验工具 `shasum`。Docker 提供 JDK 21、Maven、PostgreSQL 与 Ollama。第一次准备模型需下载约 1.76 GB，并占用额外空间用于本地缓存和模型卷。
 
 ```bash
-git clone --branch v0.12.0 https://github.com/LiuGuoJiang/rag-demo.git
+git clone --branch v0.13.0 https://github.com/LiuGuoJiang/rag-demo.git
 cd rag-demo
 docker compose up -d db ollama
 bash scripts/setup-models.sh
@@ -49,6 +50,7 @@ docker compose up -d --build app
 - `python3 scripts/verify-evaluation.py` 实跑三种检索方案并对照人工标注，可用 `--replay` 重算指标。[第 10 讲实跑记录](docs/10-evaluation-baseline/evidence/README.md)
 - `python3 scripts/verify-maintenance.py` 核对文档新版、撤回、并发发布、会话权限与出处。[第 11 讲实跑记录](docs/11-document-updates-access/evidence/README.md)
 - [第 12 讲复跑脚本](scripts/verify-deployment.py)记录首次问答、生成故障和恢复阶段的响应与日志。使用方式见[第 12 讲](docs/12-deployment-troubleshooting/README.md)。
+- `python3 scripts/verify-graph-rag.py` 实跑图查询与向量检索并核对路径、证据和引用。[拓展篇验证记录](docs/extension-graph-rag/evidence/README.md)
 - 打开 PDF 引用是否定位到指定页，在浏览器中核验。各讲提供实操截图。
 
 ## 目录

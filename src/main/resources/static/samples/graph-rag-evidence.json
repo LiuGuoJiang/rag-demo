@@ -1,0 +1,1425 @@
+{
+  "setup": {
+    "embeddingModel": "qwen3-embedding:0.6b",
+    "chatModel": "qwen2.5:1.5b",
+    "dimensions": 1024,
+    "topK": 3,
+    "maxHops": 2,
+    "prompt": "根据给出的报销资料回答问题。对于每个子问，从资料正文里照抄能回答它的原句。\n每条引用填 sourceId 和 quote。sourceId 只填该段开头方括号内的数字，quote 只填原句。\n不要把标题、编号或问题本身抄进引文，也不要编写资料里没有的内容。\n只摘有直接依据的子问。有依据返回 answered，完全查不到时返回 insufficient 和空引用。\n",
+    "maxTokens": 480,
+    "passages": [
+      {
+        "id": "expense-handbook:1",
+        "format": "PDF",
+        "title": "首次提交报销",
+        "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+        "url": "/expense-handbook.pdf#page=1"
+      },
+      {
+        "id": "expense-handbook:2",
+        "format": "PDF",
+        "title": "退回后的补正流程",
+        "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+        "url": "/expense-handbook.pdf#page=2"
+      },
+      {
+        "id": "expense-handbook:3",
+        "format": "PDF",
+        "title": "查看与处理审批进度",
+        "content": "进入「我的报销」，选择单据查看当前审批节点。\n状态为「审批中」时，可以查看节点和审批记录。\n审批通过后，在单据详情中查看付款进度。",
+        "url": "/expense-handbook.pdf#page=3"
+      },
+      {
+        "id": "receipt-policy:1",
+        "format": "Markdown",
+        "title": "缺少付款凭证",
+        "content": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\n截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+        "url": "/sources/receipt-policy#section-1"
+      },
+      {
+        "id": "receipt-policy:2",
+        "format": "Markdown",
+        "title": "发票文件命名",
+        "content": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\n同一张发票只上传一次，便于财务核对。",
+        "url": "/sources/receipt-policy#section-2"
+      },
+      {
+        "id": "travel-faq:1",
+        "format": "HTML",
+        "title": "归还多余预支款",
+        "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+        "url": "/samples/travel-faq.html#return-balance"
+      },
+      {
+        "id": "travel-faq:2",
+        "format": "HTML",
+        "title": "办理核销的时间",
+        "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+        "url": "/samples/travel-faq.html#settlement-date"
+      },
+      {
+        "id": "hybrid-policy:1",
+        "format": "HTML",
+        "title": "BX-017 差旅原件补寄",
+        "content": "出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。",
+        "url": "/samples/hybrid-policy.html#bx-017"
+      },
+      {
+        "id": "hybrid-policy:2",
+        "format": "HTML",
+        "title": "BX-071 差旅原件现场补交",
+        "content": "出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。",
+        "url": "/samples/hybrid-policy.html#bx-071"
+      },
+      {
+        "id": "hybrid-policy:3",
+        "format": "HTML",
+        "title": "CW-042 垫付金额核对",
+        "content": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。",
+        "url": "/samples/hybrid-policy.html#cw-042"
+      },
+      {
+        "id": "hybrid-policy:4",
+        "format": "HTML",
+        "title": "CW-024 垫付单号核对",
+        "content": "银行流水附言缺少原报销单编号时，补报销单详情页截图。财务据此把银行交易与原单关联。",
+        "url": "/samples/hybrid-policy.html#cw-024"
+      },
+      {
+        "id": "hybrid-policy:5",
+        "format": "HTML",
+        "title": "CL-106 纸质票据遗失登记",
+        "content": "纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。",
+        "url": "/samples/hybrid-policy.html#cl-106"
+      },
+      {
+        "id": "hybrid-policy:6",
+        "format": "HTML",
+        "title": "CL-160 纸质票据扫描归档",
+        "content": "纸质票据齐全时，按票据开具日期排列并扫描。上传归档文件后，在原报销单注明已提交扫描件。",
+        "url": "/samples/hybrid-policy.html#cl-160"
+      }
+    ],
+    "edges": [
+      {
+        "from": "hybrid-policy:3",
+        "to": "expense-handbook:2",
+        "relation": "退回原单后续操作",
+        "fromQuote": "财务核对后退回原单，申请人按反馈修正金额。",
+        "toQuote": "检查修改后的内容，在原单底部点击「重新提交」。"
+      },
+      {
+        "from": "expense-handbook:2",
+        "to": "expense-handbook:3",
+        "relation": "提交后联读审批进度",
+        "fromQuote": "检查修改后的内容，在原单底部点击「重新提交」。",
+        "toQuote": "进入「我的报销」，选择单据查看当前审批节点。"
+      },
+      {
+        "from": "travel-faq:1",
+        "to": "travel-faq:2",
+        "relation": "回查核销期限",
+        "fromQuote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。",
+        "toQuote": "出差结束后，在五个工作日内提交差旅预支款核销材料。"
+      },
+      {
+        "from": "travel-faq:2",
+        "to": "travel-faq:1",
+        "relation": "联读核销后余额处理",
+        "fromQuote": "出差结束后，在五个工作日内提交差旅预支款核销材料。",
+        "toQuote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。"
+      },
+      {
+        "from": "travel-faq:2",
+        "to": "receipt-policy:1",
+        "relation": "联读缺付款凭证时的说明",
+        "fromQuote": "核销材料包括差旅行程、支出凭证和原预支单编号。",
+        "toQuote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。"
+      },
+      {
+        "from": "expense-handbook:1",
+        "to": "receipt-policy:2",
+        "relation": "联读发票附件命名",
+        "fromQuote": "上传发票和付款凭证，核对金额后提交审批。",
+        "toQuote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。"
+      },
+      {
+        "from": "receipt-policy:2",
+        "to": "receipt-policy:1",
+        "relation": "联读付款凭证",
+        "fromQuote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。",
+        "toQuote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。"
+      }
+    ]
+  },
+  "questionsSha256": "288037b5d76b59022caab25dc4f1034fc5a5a0d4c77a52f683a4932798754795",
+  "graphSha256": "4ceb3df5dd7d56cd2ae9ea805c3361aba91a8ecd9c996709fb942a888b0ad27c",
+  "verifiedSources": [
+    "expense-handbook:1",
+    "expense-handbook:2",
+    "expense-handbook:3",
+    "receipt-policy:1",
+    "receipt-policy:2",
+    "travel-faq:1",
+    "travel-faq:2",
+    "hybrid-policy:1",
+    "hybrid-policy:2",
+    "hybrid-policy:3",
+    "hybrid-policy:4",
+    "hybrid-policy:5",
+    "hybrid-policy:6"
+  ],
+  "runs": [
+    {
+      "question": "CW-042 金额对不上要补什么？被退回后改完怎么再送审，之后在哪看审批走到哪一步？",
+      "vectorRanks": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.7015570375143441
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.6464740293962665
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.6211619769418705
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.5377896418672072
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5140231163520119
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5058766012524086
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.4922350219532311
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.4581241726485794
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.4103133388918369
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.40634988682211376
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.388702323340485
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.34313112148499453
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.3098122900863051
+        }
+      ],
+      "vector": {
+        "candidates": [
+          "hybrid-policy:3",
+          "expense-handbook:2",
+          "hybrid-policy:4"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"进入「我的报销」，打开状态为「已退回」的那张原单。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"查看退回原因，修改错误字段或补传缺失附件。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"检查修改后的内容，在原单底部点击「重新提交」。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"重新提交沿用原报销单编号。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"银行流水附言缺少原报销单编号时，补报销单详情页截图。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graph": {
+        "candidates": [
+          "hybrid-policy:3",
+          "expense-handbook:2",
+          "expense-handbook:3"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"进入「我的报销」，打开状态为「已退回」的那张原单。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"查看退回原因，修改错误字段或补传缺失附件。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"检查修改后的内容，在原单底部点击「重新提交」。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"重新提交沿用原报销单编号。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"进入「我的报销」，选择单据查看当前审批节点。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graphPaths": [
+        {
+          "id": "hybrid-policy:3",
+          "origin": "seed",
+          "path": []
+        },
+        {
+          "id": "expense-handbook:2",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "hybrid-policy:3",
+              "to": "expense-handbook:2",
+              "relation": "退回原单后续操作",
+              "fromQuote": "财务核对后退回原单，申请人按反馈修正金额。",
+              "toQuote": "检查修改后的内容，在原单底部点击「重新提交」。"
+            }
+          ]
+        },
+        {
+          "id": "expense-handbook:3",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "hybrid-policy:3",
+              "to": "expense-handbook:2",
+              "relation": "退回原单后续操作",
+              "fromQuote": "财务核对后退回原单，申请人按反馈修正金额。",
+              "toQuote": "检查修改后的内容，在原单底部点击「重新提交」。"
+            },
+            {
+              "from": "expense-handbook:2",
+              "to": "expense-handbook:3",
+              "relation": "提交后联读审批进度",
+              "fromQuote": "检查修改后的内容，在原单底部点击「重新提交」。",
+              "toQuote": "进入「我的报销」，选择单据查看当前审批节点。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question": "差旅预支款核销后有余额，钱要退到哪里？这趟的核销材料最晚哪天交？手头只有电子发票又缺付款凭证时，能补什么截图？",
+      "vectorRanks": [
+        {
+          "id": "travel-faq:1",
+          "score": 0.8399044137208721
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.8128067261775878
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5986588635497067
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5798169111074848
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.575780688196382
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.5701146699998659
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.565228003253907
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.5529441264574033
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.5426632473904853
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.5175400566794762
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.47592880398179166
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.4612100809445102
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.4554488144793239
+        }
+      ],
+      "vector": {
+        "candidates": [
+          "travel-faq:1",
+          "travel-faq:2",
+          "hybrid-policy:2"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"在转账附言注明原预支单编号，再把回单上传到核销记录。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"出差结束后，在五个工作日内提交差旅预支款核销材料。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"核销材料包括差旅行程、支出凭证和原预支单编号。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graph": {
+        "candidates": [
+          "travel-faq:1",
+          "travel-faq:2",
+          "receipt-policy:1"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"在转账附言注明原预支单编号，再把回单上传到核销记录。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"出差结束后，在五个工作日内提交差旅预支款核销材料。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"核销材料包括差旅行程、支出凭证和原预支单编号。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\",\n      \"sourceId\": \"3\"\n    },\n    {\n      \"quote\": \"截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graphPaths": [
+        {
+          "id": "travel-faq:1",
+          "origin": "seed",
+          "path": []
+        },
+        {
+          "id": "travel-faq:2",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "travel-faq:1",
+              "to": "travel-faq:2",
+              "relation": "回查核销期限",
+              "fromQuote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。",
+              "toQuote": "出差结束后，在五个工作日内提交差旅预支款核销材料。"
+            }
+          ]
+        },
+        {
+          "id": "receipt-policy:1",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "travel-faq:1",
+              "to": "travel-faq:2",
+              "relation": "回查核销期限",
+              "fromQuote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。",
+              "toQuote": "出差结束后，在五个工作日内提交差旅预支款核销材料。"
+            },
+            {
+              "from": "travel-faq:2",
+              "to": "receipt-policy:1",
+              "relation": "联读缺付款凭证时的说明",
+              "fromQuote": "核销材料包括差旅行程、支出凭证和原预支单编号。",
+              "toQuote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question": "第一次提交报销去哪里新建单据？电子发票文件怎么命名？只有发票没有付款凭证又能补什么？",
+      "vectorRanks": [
+        {
+          "id": "receipt-policy:2",
+          "score": 0.736588212728135
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.7195569426544194
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.6451668232191846
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.6146413678339081
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5708930615060661
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.565356870290621
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.5544303530555066
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5508174483637628
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.5264507335102747
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.5184903592616389
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.4409118316845745
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.419073441948779
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.4128759581915756
+        }
+      ],
+      "vector": {
+        "candidates": [
+          "receipt-policy:2",
+          "expense-handbook:1",
+          "receipt-policy:1"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"同一张发票只上传一次，便于财务核对。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"进入财务工作台，选择「新建报销单」。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"填写费用用途、发生日期和成本中心。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"上传发票和付款凭证，核对金额后提交审批。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"这一步适用于首次提交的费用。\",\n      \"sourceId\": \"2\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graph": {
+        "candidates": [
+          "receipt-policy:2",
+          "receipt-policy:1",
+          "expense-handbook:1"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"同一张发票只上传一次，便于财务核对。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"进入财务工作台，选择「新建报销单」。\",\n      \"sourceId\": \"3\"\n    },\n    {\n      \"quote\": \"填写费用用途、发生日期和成本中心。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"answered\"\n}"
+      },
+      "graphPaths": [
+        {
+          "id": "receipt-policy:2",
+          "origin": "seed",
+          "path": []
+        },
+        {
+          "id": "receipt-policy:1",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "receipt-policy:2",
+              "to": "receipt-policy:1",
+              "relation": "联读付款凭证",
+              "fromQuote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。",
+              "toQuote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。"
+            }
+          ]
+        },
+        {
+          "id": "expense-handbook:1",
+          "origin": "vector-fill",
+          "path": []
+        }
+      ]
+    },
+    {
+      "question": "CW-042 金额对不上要补什么？另外，只有电子发票，找不到付款凭证时可以用什么补上？",
+      "vectorRanks": [
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.7274313057243165
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.6787920610470961
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.6636657195086161
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.5561381776263886
+        },
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.5498595055409847
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.5412824233036979
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.5050498544303452
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.4935589933563965
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.49016369487527217
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.4753297355861582
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.47415486228364684
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.4537581702716581
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.4004566987464377
+        }
+      ],
+      "vector": {
+        "candidates": [
+          "hybrid-policy:3",
+          "receipt-policy:1",
+          "hybrid-policy:4"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"银行流水附言缺少原报销单编号时，补报销单详情页截图。财务据此把银行交易与原单关联。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"answered\"\n}"
+      },
+      "graph": {
+        "candidates": [
+          "hybrid-policy:3",
+          "expense-handbook:2",
+          "expense-handbook:3"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"财务核对后退回原单，申请人按反馈修正金额。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"进入「我的报销」，打开状态为「已退回」的那张原单。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"查看退回原因，修改错误字段或补传缺失附件。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"检查修改后的内容，在原单底部点击「重新提交」。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"重新提交沿用原报销单编号。\",\n      \"sourceId\": \"2\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graphPaths": [
+        {
+          "id": "hybrid-policy:3",
+          "origin": "seed",
+          "path": []
+        },
+        {
+          "id": "expense-handbook:2",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "hybrid-policy:3",
+              "to": "expense-handbook:2",
+              "relation": "退回原单后续操作",
+              "fromQuote": "财务核对后退回原单，申请人按反馈修正金额。",
+              "toQuote": "检查修改后的内容，在原单底部点击「重新提交」。"
+            }
+          ]
+        },
+        {
+          "id": "expense-handbook:3",
+          "origin": "graph",
+          "path": [
+            {
+              "from": "hybrid-policy:3",
+              "to": "expense-handbook:2",
+              "relation": "退回原单后续操作",
+              "fromQuote": "财务核对后退回原单，申请人按反馈修正金额。",
+              "toQuote": "检查修改后的内容，在原单底部点击「重新提交」。"
+            },
+            {
+              "from": "expense-handbook:2",
+              "to": "expense-handbook:3",
+              "relation": "提交后联读审批进度",
+              "fromQuote": "检查修改后的内容，在原单底部点击「重新提交」。",
+              "toQuote": "进入「我的报销」，选择单据查看当前审批节点。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question": "BX-017 的补寄包裹外面要写什么？另外，CL-106 说票据丢失时要登记什么？",
+      "vectorRanks": [
+        {
+          "id": "hybrid-policy:1",
+          "score": 0.7182480745740644
+        },
+        {
+          "id": "hybrid-policy:5",
+          "score": 0.7019294975170924
+        },
+        {
+          "id": "hybrid-policy:2",
+          "score": 0.6106964307128689
+        },
+        {
+          "id": "hybrid-policy:6",
+          "score": 0.5714613810185869
+        },
+        {
+          "id": "hybrid-policy:4",
+          "score": 0.4863067343033524
+        },
+        {
+          "id": "hybrid-policy:3",
+          "score": 0.45427394598716064
+        },
+        {
+          "id": "expense-handbook:2",
+          "score": 0.42895881489910165
+        },
+        {
+          "id": "receipt-policy:1",
+          "score": 0.42274861987074935
+        },
+        {
+          "id": "receipt-policy:2",
+          "score": 0.3991852653024622
+        },
+        {
+          "id": "travel-faq:1",
+          "score": 0.3825753312373504
+        },
+        {
+          "id": "travel-faq:2",
+          "score": 0.37045259260192287
+        },
+        {
+          "id": "expense-handbook:1",
+          "score": 0.35869580043788174
+        },
+        {
+          "id": "expense-handbook:3",
+          "score": 0.35770649326584125
+        }
+      ],
+      "vector": {
+        "candidates": [
+          "hybrid-policy:1",
+          "hybrid-policy:5",
+          "hybrid-policy:2"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graph": {
+        "candidates": [
+          "hybrid-policy:1",
+          "hybrid-policy:5",
+          "hybrid-policy:2"
+        ],
+        "rawDraft": "{\n  \"citations\": [\n    {\n      \"quote\": \"出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。\",\n      \"sourceId\": \"1\"\n    },\n    {\n      \"quote\": \"纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。\",\n      \"sourceId\": \"2\"\n    },\n    {\n      \"quote\": \"出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。\",\n      \"sourceId\": \"3\"\n    }\n  ],\n  \"status\": \"insufficient\"\n}"
+      },
+      "graphPaths": [
+        {
+          "id": "hybrid-policy:1",
+          "origin": "seed",
+          "path": []
+        },
+        {
+          "id": "hybrid-policy:5",
+          "origin": "vector-fill",
+          "path": []
+        },
+        {
+          "id": "hybrid-policy:2",
+          "origin": "vector-fill",
+          "path": []
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "approval-chain",
+      "question": "CW-042 金额对不上要补什么？被退回后改完怎么再送审，之后在哪看审批走到哪一步？",
+      "facts": [
+        {
+          "label": "补交材料",
+          "sourceId": "hybrid-policy:3",
+          "url": "/samples/hybrid-policy.html#cw-042",
+          "span": "补银行交易明细"
+        },
+        {
+          "label": "重新提交的位置",
+          "sourceId": "expense-handbook:2",
+          "url": "/expense-handbook.pdf#page=2",
+          "span": "在原单底部点击「重新提交」"
+        },
+        {
+          "label": "审批进度入口",
+          "sourceId": "expense-handbook:3",
+          "url": "/expense-handbook.pdf#page=3",
+          "span": "进入「我的报销」，选择单据查看当前审批节点"
+        }
+      ],
+      "routes": {
+        "vector": {
+          "hits": 2,
+          "recall": 0.6666666666666666,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。",
+              "sourceId": "hybrid-policy:3",
+              "url": "/samples/hybrid-policy.html#cw-042",
+              "outcome": "supported",
+              "matchedFacts": [
+                "补交材料"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "进入「我的报销」，打开状态为「已退回」的那张原单。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "查看退回原因，修改错误字段或补传缺失附件。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "检查修改后的内容，在原单底部点击「重新提交」。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "supported",
+              "matchedFacts": [
+                "重新提交的位置"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "重新提交沿用原报销单编号。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "银行流水附言缺少原报销单编号时，补报销单详情页截图。",
+              "sourceId": "hybrid-policy:4",
+              "url": "/samples/hybrid-policy.html#cw-024",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 2,
+          "citationPrecision": 0.3333333333333333,
+          "citationCoverage": 0.6666666666666666,
+          "coveredFacts": 2,
+          "abstained": null
+        },
+        "graph": {
+          "hits": 3,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。",
+              "sourceId": "hybrid-policy:3",
+              "url": "/samples/hybrid-policy.html#cw-042",
+              "outcome": "supported",
+              "matchedFacts": [
+                "补交材料"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "进入「我的报销」，打开状态为「已退回」的那张原单。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "查看退回原因，修改错误字段或补传缺失附件。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "检查修改后的内容，在原单底部点击「重新提交」。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "supported",
+              "matchedFacts": [
+                "重新提交的位置"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "重新提交沿用原报销单编号。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "进入「我的报销」，选择单据查看当前审批节点。",
+              "sourceId": "expense-handbook:3",
+              "url": "/expense-handbook.pdf#page=3",
+              "outcome": "supported",
+              "matchedFacts": [
+                "审批进度入口"
+              ],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 3,
+          "citationPrecision": 0.5,
+          "citationCoverage": 1.0,
+          "coveredFacts": 3,
+          "abstained": null
+        }
+      }
+    },
+    {
+      "id": "travel-chain",
+      "question": "差旅预支款核销后有余额，钱要退到哪里？这趟的核销材料最晚哪天交？手头只有电子发票又缺付款凭证时，能补什么截图？",
+      "facts": [
+        {
+          "label": "余额退回账户",
+          "sourceId": "travel-faq:1",
+          "url": "/samples/travel-faq.html#return-balance",
+          "span": "把多余预支款转回公司财务账户"
+        },
+        {
+          "label": "核销材料期限",
+          "sourceId": "travel-faq:2",
+          "url": "/samples/travel-faq.html#settlement-date",
+          "span": "在五个工作日内提交差旅预支款核销材料"
+        },
+        {
+          "label": "付款凭证补充",
+          "sourceId": "receipt-policy:1",
+          "url": "/sources/receipt-policy#section-1",
+          "span": "可以上传可核对的支付记录截图作为付款凭证"
+        }
+      ],
+      "routes": {
+        "vector": {
+          "hits": 2,
+          "recall": 0.6666666666666666,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。",
+              "sourceId": "travel-faq:1",
+              "url": "/samples/travel-faq.html#return-balance",
+              "outcome": "supported",
+              "matchedFacts": [
+                "余额退回账户"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "在转账附言注明原预支单编号，再把回单上传到核销记录。",
+              "sourceId": "travel-faq:1",
+              "url": "/samples/travel-faq.html#return-balance",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "1"
+            },
+            {
+              "quote": "出差结束后，在五个工作日内提交差旅预支款核销材料。",
+              "sourceId": "travel-faq:2",
+              "url": "/samples/travel-faq.html#settlement-date",
+              "outcome": "supported",
+              "matchedFacts": [
+                "核销材料期限"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "核销材料包括差旅行程、支出凭证和原预支单编号。",
+              "sourceId": "travel-faq:2",
+              "url": "/samples/travel-faq.html#settlement-date",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。",
+              "sourceId": "hybrid-policy:2",
+              "url": "/samples/hybrid-policy.html#bx-071",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 2,
+          "citationPrecision": 0.4,
+          "citationCoverage": 0.6666666666666666,
+          "coveredFacts": 2,
+          "abstained": null
+        },
+        "graph": {
+          "hits": 3,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。",
+              "sourceId": "travel-faq:1",
+              "url": "/samples/travel-faq.html#return-balance",
+              "outcome": "supported",
+              "matchedFacts": [
+                "余额退回账户"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "在转账附言注明原预支单编号，再把回单上传到核销记录。",
+              "sourceId": "travel-faq:1",
+              "url": "/samples/travel-faq.html#return-balance",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "1"
+            },
+            {
+              "quote": "出差结束后，在五个工作日内提交差旅预支款核销材料。",
+              "sourceId": "travel-faq:2",
+              "url": "/samples/travel-faq.html#settlement-date",
+              "outcome": "supported",
+              "matchedFacts": [
+                "核销材料期限"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "核销材料包括差旅行程、支出凭证和原预支单编号。",
+              "sourceId": "travel-faq:2",
+              "url": "/samples/travel-faq.html#settlement-date",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。",
+              "sourceId": "receipt-policy:1",
+              "url": "/sources/receipt-policy#section-1",
+              "outcome": "supported",
+              "matchedFacts": [
+                "付款凭证补充"
+              ],
+              "alias": "3"
+            },
+            {
+              "quote": "截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+              "sourceId": "receipt-policy:1",
+              "url": "/sources/receipt-policy#section-1",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 3,
+          "citationPrecision": 0.5,
+          "citationCoverage": 1.0,
+          "coveredFacts": 3,
+          "abstained": null
+        }
+      }
+    },
+    {
+      "id": "first-expense",
+      "question": "第一次提交报销去哪里新建单据？电子发票文件怎么命名？只有发票没有付款凭证又能补什么？",
+      "facts": [
+        {
+          "label": "新建入口",
+          "sourceId": "expense-handbook:1",
+          "url": "/expense-handbook.pdf#page=1",
+          "span": "进入财务工作台，选择「新建报销单」"
+        },
+        {
+          "label": "电子发票文件命名",
+          "sourceId": "receipt-policy:2",
+          "url": "/sources/receipt-policy#section-2",
+          "span": "按「报销单编号-发票序号」命名"
+        },
+        {
+          "label": "付款凭证补充",
+          "sourceId": "receipt-policy:1",
+          "url": "/sources/receipt-policy#section-1",
+          "span": "可以上传可核对的支付记录截图作为付款凭证"
+        }
+      ],
+      "routes": {
+        "vector": {
+          "hits": 3,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。",
+              "sourceId": "receipt-policy:2",
+              "url": "/sources/receipt-policy#section-2",
+              "outcome": "supported",
+              "matchedFacts": [
+                "电子发票文件命名"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "同一张发票只上传一次，便于财务核对。",
+              "sourceId": "receipt-policy:2",
+              "url": "/sources/receipt-policy#section-2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "1"
+            },
+            {
+              "quote": "进入财务工作台，选择「新建报销单」。",
+              "sourceId": "expense-handbook:1",
+              "url": "/expense-handbook.pdf#page=1",
+              "outcome": "supported",
+              "matchedFacts": [
+                "新建入口"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "填写费用用途、发生日期和成本中心。",
+              "sourceId": "expense-handbook:1",
+              "url": "/expense-handbook.pdf#page=1",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "上传发票和付款凭证，核对金额后提交审批。",
+              "sourceId": "expense-handbook:1",
+              "url": "/expense-handbook.pdf#page=1",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "这一步适用于首次提交的费用。",
+              "sourceId": "expense-handbook:1",
+              "url": "/expense-handbook.pdf#page=1",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            }
+          ],
+          "supportedCitations": 2,
+          "citationPrecision": 0.3333333333333333,
+          "citationCoverage": 0.6666666666666666,
+          "coveredFacts": 2,
+          "abstained": null
+        },
+        "graph": {
+          "hits": 3,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "answered",
+          "citations": [
+            {
+              "quote": "电子发票文件按「报销单编号-发票序号」命名，例如 EXP-042-01.pdf。",
+              "sourceId": "receipt-policy:2",
+              "url": "/sources/receipt-policy#section-2",
+              "outcome": "supported",
+              "matchedFacts": [
+                "电子发票文件命名"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "同一张发票只上传一次，便于财务核对。",
+              "sourceId": "receipt-policy:2",
+              "url": "/sources/receipt-policy#section-2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "1"
+            },
+            {
+              "quote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。",
+              "sourceId": "receipt-policy:1",
+              "url": "/sources/receipt-policy#section-1",
+              "outcome": "supported",
+              "matchedFacts": [
+                "付款凭证补充"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "截图需要显示 付款日期、实际支付金额和收款方，财务据此核对付款信息。",
+              "sourceId": "receipt-policy:1",
+              "url": "/sources/receipt-policy#section-1",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "进入财务工作台，选择「新建报销单」。",
+              "sourceId": "expense-handbook:1",
+              "url": "/expense-handbook.pdf#page=1",
+              "outcome": "supported",
+              "matchedFacts": [
+                "新建入口"
+              ],
+              "alias": "3"
+            },
+            {
+              "quote": "填写费用用途、发生日期和成本中心。",
+              "sourceId": "expense-handbook:1",
+              "url": "/expense-handbook.pdf#page=1",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 3,
+          "citationPrecision": 0.5,
+          "citationCoverage": 1.0,
+          "coveredFacts": 3,
+          "abstained": null
+        }
+      }
+    },
+    {
+      "id": "independent",
+      "question": "CW-042 金额对不上要补什么？另外，只有电子发票，找不到付款凭证时可以用什么补上？",
+      "facts": [
+        {
+          "label": "金额不符需补交材料",
+          "sourceId": "hybrid-policy:3",
+          "url": "/samples/hybrid-policy.html#cw-042",
+          "span": "补银行交易明细"
+        },
+        {
+          "label": "付款凭证补充",
+          "sourceId": "receipt-policy:1",
+          "url": "/sources/receipt-policy#section-1",
+          "span": "可以上传可核对的支付记录截图作为付款凭证"
+        }
+      ],
+      "routes": {
+        "vector": {
+          "hits": 2,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "answered",
+          "citations": [
+            {
+              "quote": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。财务核对后退回原单，申请人按反馈修正金额。",
+              "sourceId": "hybrid-policy:3",
+              "url": "/samples/hybrid-policy.html#cw-042",
+              "outcome": "supported",
+              "matchedFacts": [
+                "金额不符需补交材料"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "只有电子发票，缺少付款凭证时，可以上传可核对的支付记录截图作为付款凭证。",
+              "sourceId": "receipt-policy:1",
+              "url": "/sources/receipt-policy#section-1",
+              "outcome": "supported",
+              "matchedFacts": [
+                "付款凭证补充"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "银行流水附言缺少原报销单编号时，补报销单详情页截图。财务据此把银行交易与原单关联。",
+              "sourceId": "hybrid-policy:4",
+              "url": "/samples/hybrid-policy.html#cw-024",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 2,
+          "citationPrecision": 0.6666666666666666,
+          "citationCoverage": 1.0,
+          "coveredFacts": 2,
+          "abstained": null
+        },
+        "graph": {
+          "hits": 1,
+          "recall": 0.5,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "报销单显示的付款金额与实际垫付金额不一致时，补银行交易明细。",
+              "sourceId": "hybrid-policy:3",
+              "url": "/samples/hybrid-policy.html#cw-042",
+              "outcome": "supported",
+              "matchedFacts": [
+                "金额不符需补交材料"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "财务核对后退回原单，申请人按反馈修正金额。",
+              "sourceId": "hybrid-policy:3",
+              "url": "/samples/hybrid-policy.html#cw-042",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "1"
+            },
+            {
+              "quote": "进入「我的报销」，打开状态为「已退回」的那张原单。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "查看退回原因，修改错误字段或补传缺失附件。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "检查修改后的内容，在原单底部点击「重新提交」。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            },
+            {
+              "quote": "重新提交沿用原报销单编号。",
+              "sourceId": "expense-handbook:2",
+              "url": "/expense-handbook.pdf#page=2",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "2"
+            }
+          ],
+          "supportedCitations": 1,
+          "citationPrecision": 0.16666666666666666,
+          "citationCoverage": 0.5,
+          "coveredFacts": 1,
+          "abstained": null
+        }
+      }
+    },
+    {
+      "id": "disconnected",
+      "question": "BX-017 的补寄包裹外面要写什么？另外，CL-106 说票据丢失时要登记什么？",
+      "facts": [
+        {
+          "label": "包裹外部标注",
+          "sourceId": "hybrid-policy:1",
+          "url": "/samples/hybrid-policy.html#bx-017",
+          "span": "包裹外包装标注报销单号"
+        },
+        {
+          "label": "票据遗失登记内容",
+          "sourceId": "hybrid-policy:5",
+          "url": "/samples/hybrid-policy.html#cl-106",
+          "span": "票据开具日期、金额和遗失原因"
+        }
+      ],
+      "routes": {
+        "vector": {
+          "hits": 2,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。",
+              "sourceId": "hybrid-policy:1",
+              "url": "/samples/hybrid-policy.html#bx-017",
+              "outcome": "supported",
+              "matchedFacts": [
+                "包裹外部标注"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。",
+              "sourceId": "hybrid-policy:5",
+              "url": "/samples/hybrid-policy.html#cl-106",
+              "outcome": "supported",
+              "matchedFacts": [
+                "票据遗失登记内容"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。",
+              "sourceId": "hybrid-policy:2",
+              "url": "/samples/hybrid-policy.html#bx-071",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 2,
+          "citationPrecision": 0.6666666666666666,
+          "citationCoverage": 1.0,
+          "coveredFacts": 2,
+          "abstained": null
+        },
+        "graph": {
+          "hits": 2,
+          "recall": 1.0,
+          "firstRank": 1,
+          "reciprocalRank": 1.0,
+          "draftStatus": "insufficient",
+          "citations": [
+            {
+              "quote": "出差报销的纸质原件需要补寄时，邮寄到财务收件处。包裹外包装标注报销单号，便于签收后归档。",
+              "sourceId": "hybrid-policy:1",
+              "url": "/samples/hybrid-policy.html#bx-017",
+              "outcome": "supported",
+              "matchedFacts": [
+                "包裹外部标注"
+              ],
+              "alias": "1"
+            },
+            {
+              "quote": "纸质票据遗失时，先登记遗失说明，填上票据开具日期、金额和遗失原因。银行回单可以作为补充材料随附。",
+              "sourceId": "hybrid-policy:5",
+              "url": "/samples/hybrid-policy.html#cl-106",
+              "outcome": "supported",
+              "matchedFacts": [
+                "票据遗失登记内容"
+              ],
+              "alias": "2"
+            },
+            {
+              "quote": "出差报销的纸质原件需要现场补交时，当面送到行政收件台。交件时出示报销单号，收件员登记凭据。",
+              "sourceId": "hybrid-policy:2",
+              "url": "/samples/hybrid-policy.html#bx-071",
+              "outcome": "off-target",
+              "matchedFacts": [],
+              "alias": "3"
+            }
+          ],
+          "supportedCitations": 2,
+          "citationPrecision": 0.6666666666666666,
+          "citationCoverage": 1.0,
+          "coveredFacts": 2,
+          "abstained": null
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "route": "vector",
+      "recall": 0.8666666666666667,
+      "coveredFacts": 10,
+      "goldFacts": 13,
+      "supportedCitations": 10,
+      "emittedCitations": 23,
+      "citationPrecision": 0.43478260869565216
+    },
+    {
+      "route": "graph",
+      "recall": 0.9,
+      "coveredFacts": 12,
+      "goldFacts": 13,
+      "supportedCitations": 12,
+      "emittedCitations": 27,
+      "citationPrecision": 0.4444444444444444
+    }
+  ]
+}
