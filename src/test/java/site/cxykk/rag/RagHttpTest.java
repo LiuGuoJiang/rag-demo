@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.net.CookieManager;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -116,6 +117,79 @@ class RagHttpTest {
     jdbc.update("UPDATE library_section SET content = '新内容'");
     schema.execute(dataSource);
     assertThat(jdbc.queryForObject("SELECT content FROM library_section", String.class)).isEqualTo("新内容");
+  }
+
+  @Test
+  void maintenanceFiltersCandidatesAndSourcesBeforeAndAfterPublishing() throws Exception {
+    when(embeddings.embed(anyList())).thenAnswer(call -> {
+      List<String> passages = call.getArgument(0);
+      return IntStream.range(0, passages.size()).mapToObj(RagHttpTest::vector).toList();
+    });
+    when(embeddings.embed(anyString())).thenReturn(vector(0));
+    var prefix = "/api/maintenance-lab";
+    var deadline = prefix + "/source/travel-faq/settlement-date?revision=";
+    var legacy = prefix + "/source/travel-faq/legacy-form?revision=1";
+    var restricted = prefix + "/source/travel-faq/finance-review?revision=";
+    var question = "{\"question\":\"差旅核销期限？\",\"onlyTravel\":true}";
+
+    try (var client = HttpClient.newBuilder().cookieHandler(new CookieManager()).build();
+         var other = HttpClient.newBuilder().cookieHandler(new CookieManager()).build()) {
+      assertThat(maintenance(client, deadline + "1", null).statusCode()).isEqualTo(401);
+      assertThat(maintenance(client, prefix + "/start", "").statusCode()).isEqualTo(200);
+      assertThat(maintenance(client, deadline + "1", null).body()).contains("五个工作日");
+      assertThat(maintenance(client, restricted + "1", null).statusCode()).isEqualTo(404);
+      var employee = maintenance(client, prefix + "/search?persona=FINANCE", question);
+      assertThat(employee.body()).contains("legacy-form").doesNotContain("FNC-231", "finance-review");
+      assertThat(maintenance(client, prefix + "/revision/2", "").statusCode()).isEqualTo(403);
+
+      assertThat(maintenance(client, prefix + "/persona/FINANCE", "").statusCode()).isEqualTo(200);
+      assertThat(maintenance(client, restricted + "1", null).body()).contains("FNC-231");
+      assertThat(maintenance(client, prefix + "/revision/2", "").statusCode()).isEqualTo(403);
+      assertThat(maintenance(other, prefix + "/start", "").statusCode()).isEqualTo(200);
+      assertThat(maintenance(other, restricted + "1", null).statusCode()).isEqualTo(404);
+
+      assertThat(maintenance(client, prefix + "/persona/MAINTAINER", "").statusCode()).isEqualTo(200);
+      jdbc.execute("ALTER TABLE maintenance_document ADD CONSTRAINT lesson11_force_failure CHECK (revision <> 2)");
+      try {
+        assertThat(maintenance(client, prefix + "/revision/2", "").statusCode()).isEqualTo(500);
+        assertThat(maintenance(client, deadline + "1", null).body()).contains("五个工作日");
+        assertThat(maintenance(client, legacy, null).statusCode()).isEqualTo(200);
+      } finally {
+        jdbc.execute("ALTER TABLE maintenance_document DROP CONSTRAINT lesson11_force_failure");
+      }
+
+      var request = maintenanceRequest(prefix + "/revision/2", "");
+      var first = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+      var second = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+      assertThat(List.of(first.get().statusCode(), second.get().statusCode())).containsOnly(200);
+      assertThat(List.of(first.get().body(), second.get().body())).anySatisfy(body ->
+          assertThat(body).contains("\"embedded\":1", "\"removed\":1", "\"reused\":2"));
+      assertThat(List.of(first.get().body(), second.get().body())).anySatisfy(body ->
+          assertThat(body).contains("\"alreadyApplied\":true", "\"embedded\":0"));
+      assertThat(maintenance(client, deadline + "1", null).statusCode()).isEqualTo(404);
+      assertThat(maintenance(client, legacy, null).statusCode()).isEqualTo(404);
+      assertThat(maintenance(client, deadline + "2", null).body()).contains("三个工作日").doesNotContain("五个工作日");
+      assertThat(maintenance(other, deadline + "1", null).body()).contains("五个工作日");
+
+      assertThat(maintenance(client, prefix + "/revision/3", "").body()).contains("\"removed\":3");
+      assertThat(maintenance(client, prefix + "/revision/2", "").statusCode()).isEqualTo(409);
+      assertThat(maintenance(client, prefix + "/search", question).body()).isEqualTo("[]");
+      assertThat(maintenance(client, deadline + "2", null).statusCode()).isEqualTo(404);
+      assertThat(maintenance(client, prefix + "/source/expense-handbook/page-2?revision=1", null).body())
+          .contains("重新提交沿用原报销单编号");
+    }
+  }
+
+  private HttpResponse<String> maintenance(HttpClient client, String path, String body) throws Exception {
+    return client.send(maintenanceRequest(path, body), HttpResponse.BodyHandlers.ofString());
+  }
+
+  private HttpRequest maintenanceRequest(String path, String body) {
+    var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path));
+    if (body != null) {
+      request.header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body));
+    }
+    return request.build();
   }
 
   private HttpResponse<String> ask(String question) throws Exception {

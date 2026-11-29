@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文档更新与访问控制 · 报销制度知识库</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <link rel="stylesheet" href="/chunking.css">
+  <link rel="stylesheet" href="/maintenance.css">
+  <script type="module" src="/maintenance.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="shell topbar-inner">
+    <a href="/">返回报销知识库</a>
+    <a href="https://github.com/LiuGuoJiang/rag-demo/blob/v0.11.0/docs/11-document-updates-access/README.md">第 11 讲</a>
+  </div></header>
+  <main class="shell">
+    <div class="intro">
+      <h1>文档更新与访问控制</h1>
+      <p>在独立的教学资料中切换身份、更新差旅问答，再点开引用核对。</p>
+    </div>
+    <section class="lab-panel lab-start" aria-label="创建实验">
+      <button type="button" id="start">创建教学会话</button>
+      <p id="status" class="note" role="status">首次导入会调用本地嵌入模型。</p>
+    </section>
+    <div id="experiment" hidden>
+      <section class="lab-panel version-bar" aria-labelledby="version-heading">
+        <div>
+          <h2 id="version-heading">差旅问答 <span id="revision">第 1 版</span></h2>
+          <p id="change" class="note">已导入初始资料。可先查核销期限，再用财务身份查复核标记。</p>
+        </div>
+        <div class="version-controls">
+          <label for="persona">教学身份</label>
+          <select id="persona">
+            <option value="EMPLOYEE">员工</option>
+            <option value="FINANCE">财务</option>
+            <option value="MAINTAINER">维护员</option>
+          </select>
+          <button class="quiet" type="button" id="publish" hidden>发布第 2 版</button>
+        </div>
+      </section>
+      <section class="lab-panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">检索与引用</h2>
+        <div class="lab-controls">
+          <div>
+            <label for="question">示例问题</label>
+            <select id="question">
+              <option>出差结束后几个工作日内提交差旅预支款核销材料？</option>
+              <option>财务复核差旅预支款核销时，台账的复核标记是什么？</option>
+              <option>报销单退回后怎么重新提交？</option>
+            </select>
+          </div>
+          <label class="scope"><input id="scope" type="checkbox" checked>只查差旅问答</label>
+        </div>
+        <p id="hit-summary" class="note" role="status"></p>
+        <ol id="results"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

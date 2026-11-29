@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor Maintainer as 维护员
+  actor Employee as 员工或财务
+  participant App as 教学会话与 API
+  participant DB as PostgreSQL 与 pgvector
+  participant Embed as Ollama 嵌入
+  Maintainer->>App: 发布差旅问答第 2 版
+  App->>DB: 用会话的实验 ID 锁住文档，核对当前版本
+  App->>Embed: 只嵌入变更片段
+  Embed-->>App: 新向量
+  App->>DB: 更新片段、移除旧模板、提交版本
+  Employee->>App: 提问
+  App->>Embed: 嵌入查询
+  App->>DB: 按会话身份和有效版本过滤，再取最近的 3 条
+  DB-->>App: 同一快照下的可见候选
+  App-->>Employee: 候选、文档版本和出处
+  Employee->>App: 打开带版本号的出处
+  App->>DB: 复用可见性条件并核对引用版本
+  DB-->>App: 可见的当前片段，或查无结果

@@ -26,3 +26,29 @@ SELECT 'expense-handbook', page, 'PDF', '报销操作手册', title, content,
   '/expense-handbook.pdf#page=' || page, embedding
 FROM handbook_page
 ON CONFLICT (document_id, section_number) DO NOTHING;
+
+-- Isolated lesson 11 runs. Earlier lesson tables never participate in these writes.
+CREATE TABLE IF NOT EXISTS maintenance_run (
+  id uuid PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS maintenance_document (
+  run_id uuid NOT NULL REFERENCES maintenance_run(id) ON DELETE CASCADE,
+  document_id text NOT NULL,
+  revision integer NOT NULL CHECK (revision > 0),
+  withdrawn boolean NOT NULL DEFAULT false,
+  PRIMARY KEY (run_id, document_id)
+);
+
+CREATE TABLE IF NOT EXISTS maintenance_chunk (
+  run_id uuid NOT NULL,
+  document_id text NOT NULL,
+  chunk_key text NOT NULL,
+  title text NOT NULL,
+  content text NOT NULL,
+  audience text NOT NULL CHECK (audience IN ('PUBLIC', 'FINANCE')),
+  embedding vector(1024) NOT NULL,
+  PRIMARY KEY (run_id, document_id, chunk_key),
+  FOREIGN KEY (run_id, document_id) REFERENCES maintenance_document ON DELETE CASCADE
+);

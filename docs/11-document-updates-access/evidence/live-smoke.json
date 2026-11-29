@@ -1,0 +1,329 @@
+{
+  "questions": {
+    "deadline": "出差结束后几个工作日内提交差旅预支款核销材料？",
+    "financeReview": "财务复核差旅预支款核销时，台账的复核标记是什么？"
+  },
+  "revision1": {
+    "employeeDeadline": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "settlement-date",
+            "title": "办理核销的时间",
+            "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/settlement-date?revision=1"
+        },
+        "similarity": 0.9072838437484481
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "return-balance",
+            "title": "归还多余预支款",
+            "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/return-balance?revision=1"
+        },
+        "similarity": 0.7542035266626047
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "legacy-form",
+            "title": "旧版差旅核销模板",
+            "content": "旧版差旅核销使用 A 表，随支出凭证一起上传。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/legacy-form?revision=1"
+        },
+        "similarity": 0.6310506558581439
+      }
+    ],
+    "employeeReview": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "return-balance",
+            "title": "归还多余预支款",
+            "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/return-balance?revision=1"
+        },
+        "similarity": 0.663318057455785
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "legacy-form",
+            "title": "旧版差旅核销模板",
+            "content": "旧版差旅核销使用 A 表，随支出凭证一起上传。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/legacy-form?revision=1"
+        },
+        "similarity": 0.6486940545099518
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "settlement-date",
+            "title": "办理核销的时间",
+            "content": "出差结束后，在五个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/settlement-date?revision=1"
+        },
+        "similarity": 0.5980643156652151
+      }
+    ],
+    "financeReview": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "finance-review",
+            "title": "差旅核销财务复核",
+            "content": "财务复核差旅预支款核销时，在台账中记录复核标记 FNC-231。此片段仅用于教学。",
+            "audience": "FINANCE"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/finance-review?revision=1"
+        },
+        "similarity": 0.873278565807442
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "return-balance",
+            "title": "归还多余预支款",
+            "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/return-balance?revision=1"
+        },
+        "similarity": 0.663318057455785
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "legacy-form",
+            "title": "旧版差旅核销模板",
+            "content": "旧版差旅核销使用 A 表，随支出凭证一起上传。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/travel-faq/legacy-form?revision=1"
+        },
+        "similarity": 0.6486940545099518
+      }
+    ]
+  },
+  "revision2": {
+    "employeeDeadline": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "settlement-date",
+            "title": "办理核销的时间",
+            "content": "出差结束后，在三个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+            "audience": "PUBLIC"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/settlement-date?revision=2"
+        },
+        "similarity": 0.9112775537307561
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "return-balance",
+            "title": "归还多余预支款",
+            "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+            "audience": "PUBLIC"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/return-balance?revision=2"
+        },
+        "similarity": 0.7542035266626047
+      }
+    ],
+    "employeeReview": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "return-balance",
+            "title": "归还多余预支款",
+            "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+            "audience": "PUBLIC"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/return-balance?revision=2"
+        },
+        "similarity": 0.663318057455785
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "settlement-date",
+            "title": "办理核销的时间",
+            "content": "出差结束后，在三个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+            "audience": "PUBLIC"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/settlement-date?revision=2"
+        },
+        "similarity": 0.6053977263922082
+      }
+    ],
+    "financeReview": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "finance-review",
+            "title": "差旅核销财务复核",
+            "content": "财务复核差旅预支款核销时，在台账中记录复核标记 FNC-231。此片段仅用于教学。",
+            "audience": "FINANCE"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/finance-review?revision=2"
+        },
+        "similarity": 0.873278565807442
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "return-balance",
+            "title": "归还多余预支款",
+            "content": "差旅预支款核销后，如有余额，把多余预支款转回公司财务账户。\n在转账附言注明原预支单编号，再把回单上传到核销记录。",
+            "audience": "PUBLIC"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/return-balance?revision=2"
+        },
+        "similarity": 0.663318057455785
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "travel-faq",
+            "key": "settlement-date",
+            "title": "办理核销的时间",
+            "content": "出差结束后，在三个工作日内提交差旅预支款核销材料。\n核销材料包括差旅行程、支出凭证和原预支单编号。",
+            "audience": "PUBLIC"
+          },
+          "revision": 2,
+          "url": "/api/maintenance-lab/source/travel-faq/settlement-date?revision=2"
+        },
+        "similarity": 0.6053977263922082
+      }
+    ]
+  },
+  "concurrentPublish": [
+    {
+      "revision": 2,
+      "embedded": 1,
+      "removed": 1,
+      "reused": 2,
+      "alreadyApplied": false
+    },
+    {
+      "revision": 2,
+      "embedded": 0,
+      "removed": 0,
+      "reused": 0,
+      "alreadyApplied": true
+    }
+  ],
+  "withdrawal": {
+    "publication": {
+      "revision": 3,
+      "embedded": 0,
+      "removed": 3,
+      "reused": 0,
+      "alreadyApplied": false
+    },
+    "scopedHits": [],
+    "remainingCorpusHits": [
+      {
+        "source": {
+          "chunk": {
+            "documentId": "expense-handbook",
+            "key": "page-2",
+            "title": "退回后的补正流程",
+            "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/expense-handbook/page-2?revision=1"
+        },
+        "similarity": 0.7918445964232095
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "expense-handbook",
+            "key": "page-1",
+            "title": "首次提交报销",
+            "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/expense-handbook/page-1?revision=1"
+        },
+        "similarity": 0.5696372985840491
+      },
+      {
+        "source": {
+          "chunk": {
+            "documentId": "hybrid-policy",
+            "key": "cw-024",
+            "title": "CW-024 垫付单号核对",
+            "content": "银行流水附言缺少原报销单编号时，补报销单详情页截图。财务据此把银行交易与原单关联。",
+            "audience": "PUBLIC"
+          },
+          "revision": 1,
+          "url": "/api/maintenance-lab/source/hybrid-policy/cw-024?revision=1"
+        },
+        "similarity": 0.5521467843668167
+      }
+    ]
+  },
+  "httpChecks": {
+    "beforeStarting": 401,
+    "employeeRestrictedV1": 404,
+    "employeePublish": 403,
+    "financePublish": 403,
+    "staleDeadlineAfterUpdate": 404,
+    "removedLegacyTemplate": 404,
+    "employeeRestrictedV2": 404,
+    "deadlineAfterWithdrawal": 404,
+    "financeSourceAfterWithdrawal": 404
+  },
+  "separateSessionStayedAtRevision1": true,
+  "legacyLibraryUnchanged": true
+}
