@@ -1,0 +1,27 @@
+{
+  "project": "rag-demo-lesson12",
+  "phase": "fault",
+  "question": "报销单被退回后怎么重新提交？",
+  "requestId": "fa7e21ef-82c2-44fc-8039-e7cfbe1e0dd2",
+  "httpStatus": 502,
+  "sectionCountBefore": 7,
+  "sectionCountAfter": 7,
+  "librarySha256": "738bf6d78cb8640428d9aade586189ee4716e02e5cbd57464da67dee3db0523b",
+  "response": {
+    "timestamp": "2026-11-29T08:59:48.502Z",
+    "status": 502,
+    "error": "Bad Gateway",
+    "path": "/api/library/ask"
+  },
+  "applicationLog": [
+    "2026-11-29T08:59:48.489Z  INFO 1 --- [nio-8080-exec-4] site.cxykk.rag.RagDemoApplication        : request_id=fa7e21ef-82c2-44fc-8039-e7cfbe1e0dd2 stage=retrieval outcome=ok candidates=2 first_source=expense-handbook:2 elapsed_ms=1372",
+    "2026-11-29T08:59:48.499Z  WARN 1 --- [nio-8080-exec-4] site.cxykk.rag.RagDemoApplication        : request_id=fa7e21ef-82c2-44fc-8039-e7cfbe1e0dd2 stage=generation outcome=error model=lesson12-chat-model-missing error_type=NonTransientAiException elapsed_ms=9"
+  ],
+  "ollamaLog": [
+    "[GIN] 2026/11/29 - 08:59:48 | 404 |   6.22ms |      172.24.0.4 | POST     \"/api/chat\""
+  ],
+  "installedModels": [
+    "qwen2.5:1.5b",
+    "qwen3-embedding:0.6b"
+  ]
+}

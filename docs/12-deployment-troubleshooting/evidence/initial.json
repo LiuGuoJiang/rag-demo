@@ -1,0 +1,61 @@
+{
+  "project": "rag-demo-lesson12",
+  "phase": "initial",
+  "question": "报销单被退回后怎么重新提交？",
+  "requestId": "ab2e294d-cd80-4033-9b21-6af4de67be2b",
+  "httpStatus": 200,
+  "sectionCountBefore": 0,
+  "sectionCountAfter": 7,
+  "librarySha256": "738bf6d78cb8640428d9aade586189ee4716e02e5cbd57464da67dee3db0523b",
+  "response": {
+    "answer": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+    "hits": [
+      {
+        "section": {
+          "documentId": "expense-handbook",
+          "format": "PDF",
+          "documentTitle": "报销操作手册",
+          "sectionNumber": 2,
+          "title": "退回后的补正流程",
+          "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+          "sourceUrl": "/expense-handbook.pdf#page=2"
+        },
+        "similarity": 0.8066646917667804
+      },
+      {
+        "section": {
+          "documentId": "expense-handbook",
+          "format": "PDF",
+          "documentTitle": "报销操作手册",
+          "sectionNumber": 1,
+          "title": "首次提交报销",
+          "content": "进入财务工作台，选择「新建报销单」。\n填写费用用途、发生日期和成本中心。\n上传发票和付款凭证，核对金额后提交审批。\n这一步适用于首次提交的费用。",
+          "sourceUrl": "/expense-handbook.pdf#page=1"
+        },
+        "similarity": 0.5743517279625592
+      }
+    ],
+    "source": {
+      "documentId": "expense-handbook",
+      "format": "PDF",
+      "documentTitle": "报销操作手册",
+      "sectionNumber": 2,
+      "title": "退回后的补正流程",
+      "content": "进入「我的报销」，打开状态为「已退回」的那张原单。\n查看退回原因，修改错误字段或补传缺失附件。\n检查修改后的内容，在原单底部点击「重新提交」。\n重新提交沿用原报销单编号。",
+      "sourceUrl": "/expense-handbook.pdf#page=2"
+    },
+    "retrievalMillis": 104,
+    "totalMillis": 4075
+  },
+  "applicationLog": [
+    "2026-11-29T08:59:16.570Z  INFO 1 --- [nio-8080-exec-5] site.cxykk.rag.RagDemoApplication        : request_id=ab2e294d-cd80-4033-9b21-6af4de67be2b stage=retrieval outcome=ok candidates=2 first_source=expense-handbook:2 elapsed_ms=104",
+    "2026-11-29T08:59:20.541Z  INFO 1 --- [nio-8080-exec-5] site.cxykk.rag.RagDemoApplication        : request_id=ab2e294d-cd80-4033-9b21-6af4de67be2b stage=generation outcome=ok model=qwen2.5:1.5b elapsed_ms=3970"
+  ],
+  "ollamaLog": [
+    "[GIN] 2026/11/29 - 08:59:20 | 200 |    3.95s |      172.24.0.4 | POST     \"/api/chat\""
+  ],
+  "installedModels": [
+    "qwen2.5:1.5b",
+    "qwen3-embedding:0.6b"
+  ]
+}

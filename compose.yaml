@@ -3,6 +3,7 @@ services:
   app:
     build: .
     environment:
+      SPRING_AI_OLLAMA_CHAT_OPTIONS_MODEL: ${RAG_CHAT_MODEL:-qwen2.5:1.5b}
       SPRING_DATASOURCE_PASSWORD: ${RAG_DB_PASSWORD:-rag-demo-local}
     ports:
       - "127.0.0.1:${RAG_DEMO_PORT:-18474}:8080"

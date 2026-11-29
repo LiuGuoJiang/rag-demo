@@ -1,0 +1,22 @@
+sequenceDiagram
+  actor Reader as 读者
+  participant App as Spring Boot 应用
+  participant Ollama as Ollama
+  participant DB as PostgreSQL / pgvector
+  Reader->>App: 提交报销问题
+  App->>App: 生成请求 ID
+  App->>Ollama: 查询嵌入
+  Ollama-->>App: 查询向量
+  App->>DB: 按相似度查候选
+  DB-->>App: 两条候选，手册第 2 页排首位
+  App->>App: 记录 retrieval ok 和首位出处
+  App->>Ollama: 调用 /api/chat
+  alt 对话模型名称不存在
+    Ollama-->>App: HTTP 404
+    App->>App: 记录 generation error 和模型名称
+    App-->>Reader: HTTP 502 + X-Request-ID
+  else 对话模型名称正确
+    Ollama-->>App: HTTP 200 和回答
+    App->>App: 记录 generation ok
+    App-->>Reader: HTTP 200 + 回答、PDF 出处和 X-Request-ID
+  end

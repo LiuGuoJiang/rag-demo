@@ -3,7 +3,9 @@ package site.cxykk.rag;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.net.CookieManager;
@@ -12,6 +14,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.IntStream;
 import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.ai.retry.NonTransientAiException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -117,6 +121,32 @@ class RagHttpTest {
     jdbc.update("UPDATE library_section SET content = '新内容'");
     schema.execute(dataSource);
     assertThat(jdbc.queryForObject("SELECT content FROM library_section", String.class)).isEqualTo("新内容");
+  }
+
+  @Test
+  void reportsDependencyFailuresWithARequestIdAndKeepsTheIndex() throws Exception {
+    when(embeddings.embed(anyList())).thenReturn(IntStream.range(0, 7).mapToObj(RagHttpTest::vector).toList());
+    assertThat(post("/api/library", "").statusCode()).isEqualTo(200);
+    var path = "/api/library/ask";
+    var question = "{\"question\":\"报销单退回后怎么重新提交？\"}";
+
+    when(embeddings.embed(anyString())).thenThrow(new NonTransientAiException("test-only upstream detail"));
+    var retrievalFailure = post(path, question);
+    assertThat(retrievalFailure.statusCode()).isEqualTo(502);
+    assertThat(retrievalFailure.body()).doesNotContain("test-only upstream detail");
+    verifyNoInteractions(chat);
+
+    doReturn(vector(1)).when(embeddings).embed(anyString());
+    when(chat.call(anyString())).thenThrow(new NonTransientAiException("test-only upstream detail"));
+    var generationFailure = post(path, question);
+    assertThat(generationFailure.statusCode()).isEqualTo(502);
+    assertThat(generationFailure.body()).doesNotContain("test-only upstream detail");
+    assertThat(jdbc.queryForObject("SELECT count(*) FROM library_section", Integer.class)).isEqualTo(7);
+    String retrievalId = retrievalFailure.headers().firstValue(QueryTrace.HEADER).orElseThrow();
+    String generationId = generationFailure.headers().firstValue(QueryTrace.HEADER).orElseThrow();
+    assertThat(UUID.fromString(retrievalId).version()).isEqualTo(4);
+    assertThat(UUID.fromString(generationId).version()).isEqualTo(4);
+    assertThat(generationId).isNotEqualTo(retrievalId);
   }
 
   @Test

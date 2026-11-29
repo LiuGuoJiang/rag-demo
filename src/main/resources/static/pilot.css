@@ -30,6 +30,7 @@ button:disabled { opacity: .62; cursor: wait; }
 button.quiet { background: var(--tint); color: var(--blue); border-color: #adcaee; font-size: .9rem; }
 .note { color: var(--muted); font-size: .83rem; margin-top: 7px; }
 .note:empty { display: none; }
+.request-id { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .documents { list-style: none; padding: 0; margin: 10px 0 0; }
 .documents:empty { margin: 0; }
 .documents > li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; }

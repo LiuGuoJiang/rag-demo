@@ -1,0 +1,2 @@
+2026-11-29T09:03:14.419Z  INFO 1 --- [nio-8080-exec-5] site.cxykk.rag.RagDemoApplication        : request_id=1dd29388-8b9c-465b-9219-8a73407799f4 stage=retrieval outcome=ok candidates=2 first_source=expense-handbook:2 elapsed_ms=1235
+2026-11-29T09:03:17.727Z  INFO 1 --- [nio-8080-exec-5] site.cxykk.rag.RagDemoApplication        : request_id=1dd29388-8b9c-465b-9219-8a73407799f4 stage=generation outcome=ok model=qwen2.5:1.5b elapsed_ms=3308

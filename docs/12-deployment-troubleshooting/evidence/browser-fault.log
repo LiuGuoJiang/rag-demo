@@ -1,0 +1,2 @@
+2026-11-29T09:00:44.490Z  INFO 1 --- [io-8080-exec-10] site.cxykk.rag.RagDemoApplication        : request_id=0bcd6646-6f0a-494b-960a-d695835af81e stage=retrieval outcome=ok candidates=2 first_source=expense-handbook:2 elapsed_ms=197
+2026-11-29T09:00:44.493Z  WARN 1 --- [io-8080-exec-10] site.cxykk.rag.RagDemoApplication        : request_id=0bcd6646-6f0a-494b-960a-d695835af81e stage=generation outcome=error model=lesson12-chat-model-missing error_type=NonTransientAiException elapsed_ms=2

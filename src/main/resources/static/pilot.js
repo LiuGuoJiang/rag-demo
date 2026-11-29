@@ -1,6 +1,7 @@
 const byId = (id) => document.getElementById(id);
 const indexStatus = byId('index-status');
 const queryStatus = byId('query-status');
+const requestId = byId('request-id');
 const importButton = byId('import');
 const submitButton = byId('submit');
 const questionInput = byId('question');
@@ -10,8 +11,9 @@ function locationLabel({format, sectionNumber}) {
   return format === 'PDF' ? '第 ' + sectionNumber + ' 页' : '第 ' + sectionNumber + ' 节';
 }
 
-async function request(path, options) {
+async function request(path, options, onResponse) {
   const response = await fetch(path, options);
+  onResponse?.(response);
   if (!response.ok) throw new Error('请求返回 ' + response.status);
   return response.json();
 }
@@ -88,11 +90,15 @@ byId('ask').addEventListener('submit', async (event) => {
   importButton.disabled = true;
   byId('result').hidden = true;
   queryStatus.textContent = '正在检索资料并生成回答…';
+  requestId.textContent = '';
   try {
     showAnswer(await request(libraryUrl + '/ask', {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({question})
+    }, (response) => {
+      const id = response.headers.get('X-Request-ID');
+      if (id) requestId.textContent = '请求 ID ' + id;
     }));
     queryStatus.textContent = '';
   } catch (error) {
